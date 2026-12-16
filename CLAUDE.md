@@ -18,6 +18,7 @@ Carrito → la clienta escribe su nombre y elige envío o retiro → "Ir a pagar
 
 ## Cómo hacer un cambio
 
+0. Traé primero lo último de GitHub (`git pull`): se hacen cambios desde varios dispositivos (compu y celular).
 1. Editá `index.html` (casi siempre `PRODUCTOS` o `TIENDA`).
 2. Revisá que el JavaScript siga siendo válido: una coma o unas comillas de más rompen toda la tienda.
 3. Guardá el cambio en `main` con un mensaje en español que diga qué cambió, y subilo a GitHub.
