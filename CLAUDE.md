@@ -35,6 +35,6 @@ Al agregar una prenda, usá un `id` nuevo y único. Para sacar un talle agotado,
 ## Estado (diciembre 2026)
 
 - Repositorio: https://github.com/RNGindumentaria/tienda
-- **GitHub Pages todavía no está activado.** Se publica cuando estén los datos que faltan. La dirección va a ser https://rngindumentaria.github.io/tienda
+- Publicada con GitHub Pages en https://rngindumentaria.github.io/tienda/ (se actualiza sola uno o dos minutos después de cada cambio en `main`).
 - Faltan: precios y talles reales (los 6 productos actuales son de ejemplo, sacados de las publicaciones de Instagram), fotos y horarios del local.
 - Opción a futuro: pasar los productos a una planilla de Google Sheets si los precios se cambian muy seguido.
