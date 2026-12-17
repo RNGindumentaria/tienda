@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RNG Indumentaria</title>
-<meta name="description" content="RNG Boys and Girls: diseños exclusivos confeccionados con mucho amor. Envíos a todo el país.">
+<meta name="description" content="RNG Girls and Boys: diseños exclusivos confeccionados con mucho amor. Envíos a todo el país.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="logo/favicon.png">
+<link rel="apple-touch-icon" href="logo/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -55,12 +57,8 @@
   nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .menu-btn { display: none; background: none; border: 0; padding: .25rem; width: 2.5rem; height: 2.5rem; }
   .menu-btn svg, .btn-bolsa svg { width: 22px; height: 22px; }
-  .marca { text-decoration: none; text-align: center; line-height: 1; }
-  .marca b {
-    display: block; font-weight: 800; font-stretch: 125%;
-    font-size: 1.75rem; letter-spacing: .06em;
-  }
-  .marca small { display: block; font-size: .62rem; letter-spacing: .32em; margin-top: .3rem; color: var(--piedra); }
+  .marca { display: block; line-height: 0; }
+  .marca img { height: 58px; width: auto; }
   .btn-bolsa {
     justify-self: end;
     display: flex; align-items: center; gap: .45rem;
@@ -203,8 +201,7 @@
     display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center;
     font-size: .85rem; color: var(--piedra);
   }
-  footer .marca { text-align: left; color: var(--negro); }
-  footer .marca b { font-size: 1.2rem; }
+  footer .marca img { height: 84px; }
 
   /* ---------- Bolsa (carrito) ---------- */
   .velo { position: fixed; inset: 0; background: rgba(28,27,25,.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
@@ -279,7 +276,7 @@
     .menu-movil.abierto { display: grid; }
     .menu-movil a { padding: 1rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--linea); text-decoration: none; }
     .btn-bolsa .bolsa-texto { display: none; }
-    .marca b { font-size: 1.45rem; }
+    .marca img { height: 46px; }
     .grilla { grid-template-columns: 1fr 1fr; gap: 2rem 3px; }
     .producto-info { padding: .7rem .6rem 0; }
     .producto h3 { font-size: .75rem; }
@@ -324,7 +321,7 @@
         <a href="#local">Local</a>
       </nav>
     </div>
-    <a class="marca" href="#" aria-label="RNG Indumentaria, inicio"><b>RNG</b><small>BOYS AND GIRLS</small></a>
+    <a class="marca" href="#"><img src="logo/logo-rng.png" alt="RNG Girls and Boys, inicio" width="1080" height="660"></a>
     <button class="btn-bolsa" id="abrirCarrito" aria-controls="carrito">
       <span class="bolsa-texto">Bolsa</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -386,7 +383,7 @@
 </main>
 
 <footer>
-  <span class="marca"><b>RNG</b></span>
+  <span class="marca"><img src="logo/logo-completo.png" alt="RNG Girls and Boys" width="1080" height="736"></span>
   <span>Diseños exclusivos confeccionados con mucho amor</span>
   <span>© <span id="anio"></span> RNG Indumentaria</span>
 </footer>

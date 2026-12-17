@@ -1,6 +1,6 @@
 # Tienda RNG Indumentaria
 
-Tienda online de **RNG Indumentaria — Boys and Girls** (Instagram: @rng_girlsandboys). Ropa juvenil de diseño propio, local en Lomas de Zamora y envíos a todo el país.
+Tienda online de **RNG Indumentaria — Girls and Boys** (Instagram: @rng_girlsandboys). Ropa juvenil de diseño propio, local en Lomas de Zamora y envíos a todo el país.
 
 La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabras, en español rioplatense. Respondé en ese mismo idioma, en términos simples, sin jerga de programación.
 
@@ -39,7 +39,7 @@ Al agregar una prenda, usá un `id` nuevo y único. Para sacar un talle agotado,
 - Referencia pedida: la distribución de 47street.com.ar (cinta negra de avisos, logo centrado, portada a todo el ancho, filtros rectangulares, grilla de fotos grandes casi pegadas).
 - Colores neutros: negro `#1C1B19`, blanco, hueso `#F3EFE9`, arena `#E3DBCF`, piedra `#8B8479`. Sin rojo/lila/denim.
 - Tipografía: Archivo (Google Fonts); títulos y logo en ancho expandido (`font-stretch: 125%`).
-- Logo provisorio: "RNG" en texto con "BOYS AND GIRLS" abajo. El logo del sol ya no se usa; la dueña/el dueño va a pasar el logo nuevo.
+- Logo: óvalo con la "R" en negro, "RNG" y "GIRLS AND BOYS" abajo. Archivos en `logo/` (fondo transparente, sacados de una imagen chica de 332x211): `logo-rng.png` (barra de arriba, sin la leyenda), `logo-completo.png` (pie de página), `emblema.png` (solo el óvalo) y `favicon.png` (pestaña del navegador). Si la dueña/el dueño consigue el logo en mejor calidad (ideal SVG o PNG grande), reemplazarlos.
 
 ## Estado (diciembre 2026)
 
