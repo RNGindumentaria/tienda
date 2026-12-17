@@ -9,7 +9,7 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 - Todo está en un solo archivo: `index.html` (HTML, CSS y JavaScript juntos, sin build ni dependencias).
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
   - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `portada` (foto grande opcional) y `planilla` (dirección `/exec` de la planilla de stock).
-  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
+  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
 - Las fotos van en una carpeta `fotos/` en la raíz del proyecto.
 
 ## Stock (planilla de Google)
