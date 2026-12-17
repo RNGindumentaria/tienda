@@ -8,13 +8,21 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 
 - Todo está en un solo archivo: `index.html` (HTML, CSS y JavaScript juntos, sin build ni dependencias).
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
-  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular y banco.
-  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (fondo mientras no hay foto), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
+  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `portada` (foto grande opcional) y `planilla` (dirección `/exec` de la planilla de stock).
+  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
 - Las fotos van en una carpeta `fotos/` en la raíz del proyecto.
+
+## Stock (planilla de Google)
+
+- Las cantidades NO están en `index.html`: están en la planilla "Stock RNG" de la cuenta de Google del negocio (hoja **Stock**: Prenda, Talle, Cantidad, id). Cantidad vacía = no se controla; 0 = agotado (el talle se esconde; sin talles, se esconde la prenda).
+- El código de la planilla está en `planilla-stock.gs` (pegado en Extensiones > Apps Script, publicado como aplicación web).
+- Al tocar "Ya transferí" se descuenta solo y se anota en la hoja **Pedidos**. Se confía en la clienta: si no pagó, la dueña/el dueño sube la cantidad a mano.
+- **Al agregar una prenda o un talle**, después de editar `PRODUCTOS` consultá la planilla (GET a la dirección `/exec` con `?prendas=` + JSON de `[{id, nombre, talles}]`, como hace `cargarStock()`) para que las filas aparezcan enseguida, y avisale que complete la columna Cantidad.
+- Si se cambia `planilla-stock.gs`, hay que volver a implementarlo en Apps Script (Implementar > Administrar implementaciones > editar > Nueva versión) para que la dirección siga siendo la misma.
 
 ## Cómo se vende
 
-Carrito → la clienta escribe su nombre y elige envío o retiro → "Ir a pagar" muestra el total, el alias y el CBU con botones para copiar → "Ya transferí, enviar comprobante" abre WhatsApp con el pedido ya escrito, y ella adjunta la captura del comprobante. No hay pasarela de pago.
+Bolsa → la clienta escribe su nombre y elige envío o retiro → "Ir a pagar" muestra el total, el alias y el CBU con botones para copiar → "Ya transferí, enviar comprobante" abre WhatsApp con el pedido ya escrito, y ella adjunta la captura del comprobante. No hay pasarela de pago.
 
 ## Cómo hacer un cambio
 
@@ -26,15 +34,16 @@ Carrito → la clienta escribe su nombre y elige envío o retiro → "Ir a pagar
 
 Al agregar una prenda, usá un `id` nuevo y único. Para sacar un talle agotado, borralo de `talles`.
 
-## Diseño (aprobado; no cambiar salvo que lo pidan)
+## Diseño (no cambiar salvo que lo pidan)
 
-- Elemento principal: el sol de rayos rojos y blancos del logo, girando en la portada.
-- Colores: rojo `#D3312B`, blanco `#FBFBFD`, denim `#3D5A8C`, lila `#B8A4E3`, tinta `#17213A`.
-- Tipografías: Bagel Fat One (títulos) y Figtree (texto), desde Google Fonts.
+- Referencia pedida: la distribución de 47street.com.ar (cinta negra de avisos, logo centrado, portada a todo el ancho, filtros rectangulares, grilla de fotos grandes casi pegadas).
+- Colores neutros: negro `#1C1B19`, blanco, hueso `#F3EFE9`, arena `#E3DBCF`, piedra `#8B8479`. Sin rojo/lila/denim.
+- Tipografía: Archivo (Google Fonts); títulos y logo en ancho expandido (`font-stretch: 125%`).
+- Logo provisorio: "RNG" en texto con "BOYS AND GIRLS" abajo. El logo del sol ya no se usa; la dueña/el dueño va a pasar el logo nuevo.
 
 ## Estado (diciembre 2026)
 
 - Repositorio: https://github.com/RNGindumentaria/tienda
 - Publicada con GitHub Pages en https://rngindumentaria.github.io/tienda/ (se actualiza sola uno o dos minutos después de cada cambio en `main`).
 - Faltan: precios y talles reales (los 6 productos actuales son de ejemplo, sacados de las publicaciones de Instagram) y fotos.
-- Opción a futuro: pasar los productos a una planilla de Google Sheets si los precios se cambian muy seguido.
+- Opción a futuro: pasar también precios y prendas a la planilla si se cambian muy seguido.
