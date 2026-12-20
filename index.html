@@ -252,6 +252,7 @@
   [hidden] { display: none !important; }
   .club { background: var(--negro); color: var(--blanco); padding: 5rem clamp(1rem, 3vw, 2.5rem); }
   .club .bajada { color: #CFC8BD; }
+  .club-video { display: block; width: 100%; max-width: 1100px; aspect-ratio: 16 / 9; object-fit: cover; background: #8DB6E0; margin-bottom: 3rem; }
   .niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2.5rem; }
   .nivel { border: 1px solid #4A4741; padding: 1.5rem; }
   .nivel small { font-size: .78rem; color: #CFC8BD; letter-spacing: .04em; }
@@ -538,6 +539,8 @@
   </section>
 
   <section class="club" id="club" data-club hidden>
+    <video class="club-video" id="clubVideo" src="video/club-invierno.mp4" poster="video/club-invierno-final.jpg"
+      muted playsinline preload="metadata" aria-label="RNG Club online, Winter edition: ¡Sumate!"></video>
     <h2>RNG Club</h2>
     <p class="bajada">Sumá puntos con cada compra y desbloqueá premios en cada temporada. Registrarte es gratis y ya arrancás con <span data-club-valor="bienvenida">10</span> puntos.</p>
     <div class="niveles" id="clubNiveles"></div>
@@ -1049,8 +1052,21 @@ async function cargarClub() {
   document.querySelectorAll("[data-club]").forEach(el => { el.hidden = false; });
   if (club.cuenta && !$("#nombre").value) $("#nombre").value = club.cuenta.nombre;
   pintarSeccionClub();
+  prepararVideoClub();
   pintarCarrito();
   if (club.token) pedirClub("cuenta").then(d => { if (d.ok) { club.cuenta = d.cuenta; guardarClub(); pintarCuenta(); pintarCarrito(); } });
+}
+
+// Video del club: se reproduce una sola vez cuando aparece en pantalla y queda en la imagen final
+function prepararVideoClub() {
+  const v = $("#clubVideo");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(entradas => {
+    if (!entradas.some(e => e.isIntersecting)) return;
+    obs.disconnect();
+    v.play().catch(() => {});      // si el celular no lo deja reproducir solo, queda la imagen final
+  }, { threshold: 0.5 });
+  obs.observe(v);
 }
 
 const tipoTexto = t => t === "verano" ? "verano" : "invierno";
@@ -1059,7 +1075,7 @@ function pintarSeccionClub() {
   const valores = { bienvenida: c.bienvenida, cumple: c.cumple, historia: c.historia, pesos: pesos(c.pesosPorPunto) };
   document.querySelectorAll("[data-club-valor]").forEach(el => { el.textContent = valores[el.dataset.clubValor]; });
   $("#clubNiveles").innerHTML = c.niveles.map((n, i) =>
-    `<div class="nivel"><small>NIVEL ${i + 1} · ${n.puntos} PUNTOS</small><strong>${esc(n.premio)}</strong><span class="bajada">Equivale a ${pesos(n.puntos * c.pesosPorPunto)} en compras</span></div>`).join("");
+    `<div class="nivel"><small>NIVEL ${i + 1} · ${n.puntos} PUNTOS</small><strong>${esc(n.premio)}</strong></div>`).join("");
   const t = c.temporada;
   if (t) $("#clubTemporada").textContent = t.activa
     ? `Temporada actual: ${t.nombre}, del ${t.desde} al ${t.hasta}.`
