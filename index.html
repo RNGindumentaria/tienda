@@ -252,7 +252,12 @@
   [hidden] { display: none !important; }
   .club { background: var(--negro); color: var(--blanco); padding: 5rem clamp(1rem, 3vw, 2.5rem); }
   .club .bajada { color: #CFC8BD; }
-  .club-video { display: block; width: 100%; max-width: 1100px; aspect-ratio: 16 / 9; object-fit: cover; background: #8DB6E0; margin-bottom: 3rem; }
+  /* Video de borde a borde, pegado arriba (sin el negro alrededor) */
+  .club-video {
+    display: block; width: calc(100% + 2 * clamp(1rem, 3vw, 2.5rem)); max-width: none;
+    margin: -5rem calc(-1 * clamp(1rem, 3vw, 2.5rem)) 3rem;
+    aspect-ratio: 16 / 9; max-height: calc(100vh - 88px); object-fit: cover; background: #8DB6E0;
+  }
   .niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2.5rem; }
   .nivel { border: 1px solid #4A4741; padding: 1.5rem; }
   .nivel small { font-size: .78rem; color: #CFC8BD; letter-spacing: .04em; }
@@ -384,6 +389,7 @@
     .wsp-flotante { right: 1rem; bottom: 1rem; }
     .niveles, .club-detalle { grid-template-columns: 1fr; }
     .club { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .club-video { margin-top: -3.5rem; margin-bottom: 2.5rem; }
     .btn-cuenta .cuenta-texto { display: none; }
     .acciones { gap: .6rem; }
     .menu-btn { display: grid; place-items: center; }
@@ -540,7 +546,7 @@
 
   <section class="club" id="club" data-club hidden>
     <video class="club-video" id="clubVideo" src="video/club-invierno.mp4" poster="video/club-invierno-final.jpg"
-      muted playsinline preload="metadata" aria-label="RNG Club online, Winter edition: ¡Sumate!"></video>
+      muted playsinline webkit-playsinline preload="auto" aria-label="RNG Club online, Winter edition: ¡Sumate!"></video>
     <h2>RNG Club</h2>
     <p class="bajada">Sumá puntos con cada compra y desbloqueá premios en cada temporada. Registrarte es gratis y ya arrancás con <span data-club-valor="bienvenida">10</span> puntos.</p>
     <div class="niveles" id="clubNiveles"></div>
@@ -1053,6 +1059,7 @@ async function cargarClub() {
   if (club.cuenta && !$("#nombre").value) $("#nombre").value = club.cuenta.nombre;
   pintarSeccionClub();
   prepararVideoClub();
+  if (location.hash === "#club") $("#club").scrollIntoView();   // el link directo al club llega a la sección
   pintarCarrito();
   if (club.token) pedirClub("cuenta").then(d => { if (d.ok) { club.cuenta = d.cuenta; guardarClub(); pintarCuenta(); pintarCarrito(); } });
 }
@@ -1061,12 +1068,24 @@ async function cargarClub() {
 function prepararVideoClub() {
   const v = $("#clubVideo");
   if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const obs = new IntersectionObserver(entradas => {
-    if (!entradas.some(e => e.isIntersecting)) return;
-    obs.disconnect();
-    v.play().catch(() => {});      // si el celular no lo deja reproducir solo, queda la imagen final
-  }, { threshold: 0.5 });
-  obs.observe(v);
+  v.muted = true;
+  let visto = false;
+  const reproducir = () => {
+    if (visto) return;
+    v.currentTime = 0;
+    const p = v.play();
+    if (p) p.then(() => { visto = true; }).catch(() => {
+      // Algunos celulares (ej. con ahorro de batería) no dejan arrancarlo solo: arranca al primer toque
+      const alTocar = () => { if (estaEnPantalla) reproducir(); };
+      document.addEventListener("touchend", alTocar, { once: true });
+      document.addEventListener("click", alTocar, { once: true });
+    });
+  };
+  let estaEnPantalla = false;
+  new IntersectionObserver(entradas => {
+    estaEnPantalla = entradas.some(e => e.isIntersecting);
+    if (estaEnPantalla) reproducir();
+  }, { threshold: 0.4 }).observe(v);
 }
 
 const tipoTexto = t => t === "verano" ? "verano" : "invierno";
