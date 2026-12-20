@@ -75,14 +75,34 @@
   @keyframes salto { 50% { transform: scale(1.3); } }
   .menu-movil { display: none; }
 
-  /* ---------- Portada ---------- */
+  /* ---------- Portada: carrusel de banners ---------- */
+  .carrusel { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--hueso); }
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
+  .slide.activo { opacity: 1; visibility: visible; transition: opacity .7s; }
+  .slide-club a, .slide-club video { display: block; width: 100%; height: 100%; }
+  .slide-club video { object-fit: cover; background: #8DB6E0; }
+  .flecha {
+    position: absolute; top: 50%; z-index: 3; transform: translateY(-50%);
+    width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.85); color: var(--negro); font-size: 1.5rem; line-height: 1;
+    display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .flecha:hover { background: var(--blanco); }
+  .flecha.ant { left: clamp(.5rem, 2vw, 1.5rem); }
+  .flecha.sig { right: clamp(.5rem, 2vw, 1.5rem); }
+  .puntos-carrusel { position: absolute; left: 0; right: 0; bottom: clamp(.6rem, 2vw, 1.25rem); z-index: 3; display: flex; justify-content: center; gap: .5rem; }
+  .puntos-carrusel button { width: .65rem; height: .65rem; padding: 0; border-radius: 50%; border: 1px solid var(--negro); background: rgba(255,255,255,.8); }
+  .puntos-carrusel button[aria-current="true"] { background: var(--negro); }
   .portada {
     position: relative;
-    min-height: min(78vh, 760px);
     background: var(--hueso);
     display: flex; align-items: flex-end;
     overflow: hidden;
   }
+  .slide.portada { position: absolute; align-items: center; }
+  .slide.portada h1 { font-size: clamp(1.7rem, 5.5vw, 5rem); }
+  .slide.portada .portada-texto { padding-left: clamp(3.25rem, 6vw, 6rem); padding-right: clamp(3.25rem, 6vw, 6rem); }
+  .portada small { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .12em; margin-bottom: .8rem; }
   .portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portada.con-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), transparent 55%); }
   .portada-texto {
@@ -403,7 +423,11 @@
     .producto h3 { font-size: .75rem; }
     .talle span { min-width: 2.1rem; height: 2.1rem; font-size: .76rem; }
     .agregar { font-size: .78rem; padding: .7rem .5rem; }
-    .portada { min-height: 70vh; }
+    .flecha { width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
+    .portada-texto { padding: 1rem 3rem 2rem; }
+    .portada h1 { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+    .portada p { display: none; }
+    .portada .btn { margin-top: 1rem; padding: .7rem 1.2rem; }
     .pasos, .local { grid-template-columns: 1fr; }
     .como, .local { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   }
@@ -470,13 +494,26 @@
 </header>
 
 <main>
-  <div class="portada" id="portada">
-    <div class="portada-texto">
-      <h1>Diseños exclusivos, hechos con amor</h1>
-      <p>Ropa de producción propia, en tandas chicas. Armá tu pedido y te lo mandamos a todo el país.</p>
-      <a class="btn btn-negro" href="#tienda">Ver la colección</a>
+  <section class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Novedades">
+    <div class="slide slide-club activo" aria-roledescription="banner" aria-label="RNG Club">
+      <a href="#club" aria-label="Conocé RNG Club, nuestro club de puntos">
+        <video id="heroVideo" src="video/club-invierno.mp4" poster="video/club-invierno-final.jpg" muted playsinline webkit-playsinline preload="auto"></video>
+      </a>
     </div>
-  </div>
+    <div class="slide portada" id="portada" aria-roledescription="banner" aria-label="Colección">
+      <div class="portada-texto">
+        <small>NUEVA COLECCIÓN</small>
+        <h1>Conocé la colección <span id="coleccionNombre"></span></h1>
+        <p>Diseños exclusivos, hechos con amor y en tandas chicas. Te los mandamos a todo el país.</p>
+        <a class="btn btn-negro" href="#tienda">Ver la colección</a>
+      </div>
+    </div>
+    <button class="flecha ant" aria-label="Banner anterior">‹</button>
+    <button class="flecha sig" aria-label="Banner siguiente">›</button>
+    <div class="puntos-carrusel" role="group" aria-label="Elegir banner">
+      <button aria-label="RNG Club"></button><button aria-label="Colección"></button>
+    </div>
+  </section>
 
   <section class="tienda" id="tienda">
     <div class="tienda-cabeza">
@@ -722,7 +759,9 @@ const TIENDA = {
   cbu: "0000003100091956318057",
   titular: "Claudio Enrique Nuñez",
   banco: "Mercado Pago",
-  // Foto grande de la portada (ej. "fotos/portada.jpg"). Vacía = fondo beige.
+  // Colección actual: aparece en el segundo banner de arriba ("Conocé la colección ...")
+  coleccion: "Verano",
+  // Foto de fondo de ese banner (ej. "fotos/portada.jpg"). Vacía = fondo beige.
   portada: "",
   // Dirección de la planilla de stock (la que termina en /exec). Vacía = no se controla el stock.
   planilla: "https://script.google.com/macros/s/AKfycbyYNO_kWHO4Xm-hnOSWHGV7jBe7Nibe0E8zKWGzRNYB3y6rvGnFApGLUx2xsja5KbueMg/exec",
@@ -783,7 +822,36 @@ const visibles = () => PRODUCTOS
   .map(p => ({ ...p, talles: p.talles.filter(t => disponible(p.id, t) > 0) }))
   .filter(p => p.talles.length);
 
-/* Portada */
+/* Carrusel de arriba: 1) video del club (se ve una vez), 2) la colección. Pasan solos. */
+$("#coleccionNombre").textContent = TIENDA.coleccion;
+const carrusel = (() => {
+  const slides = [...document.querySelectorAll("#carrusel .slide")];
+  const puntos = [...document.querySelectorAll(".puntos-carrusel button")];
+  const v = $("#heroVideo");
+  v.muted = true;
+  let actual = 0, timer, videoVisto = false;
+  function mostrar(i) {
+    actual = (i + slides.length) % slides.length;
+    clearTimeout(timer);
+    slides.forEach((s, n) => { s.classList.toggle("activo", n === actual); s.setAttribute("aria-hidden", n !== actual); });
+    puntos.forEach((b, n) => b.setAttribute("aria-current", n === actual));
+    if (actual === 0 && !videoVisto) {
+      v.currentTime = 0;
+      v.play().catch(() => { videoVisto = true; timer = setTimeout(() => mostrar(1), 6000); });
+    } else {
+      if (actual !== 0) v.pause();
+      timer = setTimeout(() => mostrar(actual + 1), 6000);
+    }
+  }
+  // Cuando termina el video queda en "¡Sumate!" un ratito y pasa a la colección
+  v.addEventListener("ended", () => { videoVisto = true; if (actual === 0) timer = setTimeout(() => mostrar(1), 2500); });
+  $("#carrusel .ant").onclick = () => mostrar(actual - 1);
+  $("#carrusel .sig").onclick = () => mostrar(actual + 1);
+  puntos.forEach((b, n) => b.onclick = () => mostrar(n));
+  mostrar(0);
+  return { mostrar };
+})();
+
 if (TIENDA.portada) {
   $("#portada").classList.add("con-foto");
   $("#portada").insertAdjacentHTML("afterbegin", `<img src="${TIENDA.portada}" alt="">`);

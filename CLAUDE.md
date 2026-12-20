@@ -8,7 +8,7 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 
 - Todo está en un solo archivo: `index.html` (HTML, CSS y JavaScript juntos, sin build ni dependencias).
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
-  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `portada` (foto grande opcional) y `planilla` (dirección `/exec` de la planilla de stock).
+  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `coleccion` (nombre de la colección actual, para el banner "Conocé la colección ..."), `portada` (foto de fondo opcional de ese banner) y `planilla` (dirección `/exec` de la planilla de stock).
   - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente"), `sello` opcional (ej. "Nuevo") y `temporada` ("invierno" o "verano": los cupones del club valen solo en prendas de su temporada).
   - `GUIA_TALLES`: medidas en cm por tipo de prenda y talle, para la sección "Guía de talles". **Por ahora son de muestra**: la dueña/el dueño va a pasar las reales.
 - Textos fijos en el HTML: "Cambios y devoluciones" (cambios en 15 días, sin uso y con etiqueta; envío del cambio a cargo de quien compró; ofertas/liquidación solo por otras en oferta), "Botón de arrepentimiento" (10 días, por ley; abre WhatsApp) y "Preguntas frecuentes".
@@ -47,6 +47,8 @@ Bolsa → la clienta escribe su nombre y elige envío o retiro → "Ir a pagar" 
 Al agregar una prenda, usá un `id` nuevo y único. Para sacar un talle agotado, borralo de `talles`.
 
 ## Diseño (no cambiar salvo que lo pidan)
+
+- Arriba de todo hay un carrusel de banners que pasa solo (pedido con un video de referencia): 1) el video del club `video/club-invierno.mp4` (se ve una vez y queda en "¡Sumate!"; tocándolo lleva a #club), 2) "Conocé la colección …" con botón a #tienda. El mismo video está también arriba de la sección del club, de borde a borde y sin recortes. Cuando cambie la temporada, reemplazar el video por el que manden.
 
 - Referencia pedida: la distribución de 47street.com.ar (cinta negra de avisos, logo centrado, portada a todo el ancho, filtros rectangulares, grilla de fotos grandes casi pegadas).
 - Colores neutros: negro `#1C1B19`, blanco, hueso `#F3EFE9`, arena `#E3DBCF`, piedra `#8B8479`. Sin rojo/lila/denim.
