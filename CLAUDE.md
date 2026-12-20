@@ -10,6 +10,9 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
   - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `portada` (foto grande opcional) y `planilla` (dirección `/exec` de la planilla de stock).
   - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
+  - `GUIA_TALLES`: medidas en cm por tipo de prenda y talle, para la sección "Guía de talles". **Por ahora son de muestra**: la dueña/el dueño va a pasar las reales.
+- Textos fijos en el HTML: "Cambios y devoluciones" (cambios en 15 días, sin uso y con etiqueta; envío del cambio a cargo de quien compró; ofertas/liquidación solo por otras en oferta), "Botón de arrepentimiento" (10 días, por ley; abre WhatsApp) y "Preguntas frecuentes".
+- Por ley (Ley 24.240, art. 34), si la clienta se arrepiente, el envío de vuelta lo paga la tienda: no poner que lo paga quien compró.
 - Las fotos van en una carpeta `fotos/` en la raíz del proyecto.
 
 ## Stock (planilla de Google)

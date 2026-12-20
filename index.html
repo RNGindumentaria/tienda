@@ -23,6 +23,7 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 90px; }   /* que el menú fijo no tape el título al saltar */
   body {
     background: var(--blanco);
     color: var(--negro);
@@ -53,7 +54,7 @@
     padding: .9rem clamp(1rem, 3vw, 2.5rem);
   }
   nav { display: flex; gap: 1.75rem; }
-  nav a { text-decoration: none; font-size: .92rem; }
+  nav a { text-decoration: none; font-size: .92rem; white-space: nowrap; }
   nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .menu-btn { display: none; background: none; border: 0; padding: .25rem; width: 2.5rem; height: 2.5rem; }
   .menu-btn svg, .btn-bolsa svg { width: 22px; height: 22px; }
@@ -203,6 +204,50 @@
   }
   footer .marca img { height: 84px; }
 
+  /* ---------- Guía de talles ---------- */
+  .guia { padding: 5rem clamp(1rem, 3vw, 2.5rem); }
+  .guia .filtros { margin: 2rem 0 1.5rem; }
+  .guia-cuerpo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  .tabla-talles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tabla-talles th, .tabla-talles td { text-align: left; padding: .85rem .75rem; border-bottom: 1px solid var(--linea); }
+  .tabla-talles thead th { font-size: .78rem; font-weight: 600; color: var(--piedra); border-bottom-color: var(--negro); }
+  .tabla-talles tbody th { font-weight: 700; }
+  .medir { background: var(--hueso); padding: 1.5rem; }
+  .medir h3, .politica h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
+  .medir ul, .politica ul { padding-left: 1.1rem; display: grid; gap: .45rem; color: #55504A; }
+  .medir p { color: var(--piedra); font-size: .85rem; margin-top: 1rem; }
+  .ver-guia { font-size: .78rem; color: var(--piedra); margin: .4rem 0 0; align-self: flex-start; }
+
+  /* ---------- Cambios ---------- */
+  .cambios { background: var(--hueso); padding: 5rem clamp(1rem, 3vw, 2.5rem); }
+  .politicas { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+  .politica { border-top: 1px solid var(--negro); padding-top: 1.25rem; }
+  .politica .btn { margin-top: 1.25rem; }
+
+  /* ---------- Preguntas frecuentes ---------- */
+  .preguntas { padding: 5rem clamp(1rem, 3vw, 2.5rem); }
+  .lista-preguntas { margin-top: 2rem; max-width: 760px; border-top: 1px solid var(--negro); }
+  .lista-preguntas details { border-bottom: 1px solid var(--linea); }
+  .lista-preguntas summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 600; position: relative; }
+  .lista-preguntas summary::-webkit-details-marker { display: none; }
+  .lista-preguntas summary::after { content: "+"; position: absolute; right: .25rem; top: .9rem; font-size: 1.4rem; font-weight: 400; }
+  .lista-preguntas details[open] summary::after { content: "−"; }
+  .lista-preguntas details p { color: #55504A; padding: 0 0 1.2rem; max-width: 62ch; }
+
+  /* ---------- Pie y WhatsApp flotante ---------- */
+  .arrepentimiento { background: none; border: 1px solid var(--piedra); padding: .5rem .9rem; font-size: .8rem; color: var(--negro); }
+  .arrepentimiento:hover { border-color: var(--negro); }
+  .wsp-flotante {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: #25D366; color: #FFFFFF;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.22);
+    transition: transform .15s;
+  }
+  .wsp-flotante:hover { transform: scale(1.07); }
+  .wsp-flotante svg { width: 30px; height: 30px; }
+
   /* ---------- Bolsa (carrito) ---------- */
   .velo { position: fixed; inset: 0; background: rgba(28,27,25,.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
   .velo.abierto { opacity: 1; pointer-events: auto; }
@@ -266,11 +311,26 @@
   .nota { font-size: .78rem; color: var(--piedra); text-align: center; }
 
   /* ---------- Tablet y celular ---------- */
+  @media (max-width: 1100px) {
+    nav { gap: 1.1rem; }
+    nav a { font-size: .85rem; }
+  }
   @media (max-width: 1000px) {
     .grilla { grid-template-columns: repeat(3, 1fr); }
+    .guia-cuerpo { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .menu-btn { display: grid; place-items: center; }
+    .menu-movil.abierto { display: grid; }
+    .menu-movil { border-top: 1px solid var(--linea); }
+    .menu-movil a { padding: 1rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--linea); text-decoration: none; }
   }
   @media (max-width: 760px) {
-    nav { display: none; }
+    .politicas { grid-template-columns: 1fr; }
+    .guia, .cambios, .preguntas { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .tabla-talles th, .tabla-talles td { padding: .75rem .5rem; font-size: .9rem; }
+    .wsp-flotante { right: 1rem; bottom: 1rem; }
     .menu-btn { display: grid; place-items: center; }
     .menu-movil { border-top: 1px solid var(--linea); }
     .menu-movil.abierto { display: grid; }
@@ -317,7 +377,9 @@
       </button>
       <nav aria-label="Principal">
         <a href="#tienda">Tienda</a>
-        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#talles">Talles</a>
+        <a href="#cambios">Cambios</a>
+        <a href="#preguntas">Preguntas</a>
         <a href="#local">Local</a>
       </nav>
     </div>
@@ -331,6 +393,9 @@
   <div class="menu-movil" id="menuMovil">
     <a href="#tienda">Tienda</a>
     <a href="#como-comprar">Cómo comprar</a>
+    <a href="#talles">Guía de talles</a>
+    <a href="#cambios">Cambios</a>
+    <a href="#preguntas">Preguntas</a>
     <a href="#local">Local</a>
   </div>
 </header>
@@ -366,6 +431,63 @@
     </ol>
   </section>
 
+  <section class="guia" id="talles">
+    <h2>Guía de talles</h2>
+    <p class="bajada">Medidas de la prenda tendida sobre una mesa, en centímetros. Compará con una prenda tuya que te quede bien.</p>
+    <div class="filtros" id="filtrosTalles" role="group" aria-label="Elegir tipo de prenda"></div>
+    <div class="guia-cuerpo">
+      <div><table class="tabla-talles" id="tablaTalles"></table></div>
+      <div class="medir">
+        <h3>Cómo medir</h3>
+        <ul>
+          <li><strong>Ancho de pecho:</strong> de axila a axila, con la prenda bien estirada.</li>
+          <li><strong>Largo:</strong> desde el hombro, al lado del cuello, hasta el borde de abajo.</li>
+          <li><strong>Cintura y cadera:</strong> contorno completo, con el centímetro sin apretar.</li>
+          <li><strong>Largo del jean:</strong> desde la cintura hasta el borde de la botamanga.</li>
+        </ul>
+        <p>Las medidas pueden variar 1 o 2 cm. Si tenés dudas, escribinos y te ayudamos a elegir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cambios" id="cambios">
+    <h2>Cambios y devoluciones</h2>
+    <div class="politicas">
+      <div class="politica">
+        <h3>Cambios</h3>
+        <ul>
+          <li>Tenés <strong>15 días</strong> desde que recibís tu compra para cambiarla.</li>
+          <li>La prenda tiene que estar <strong>sin uso y con la etiqueta puesta</strong>.</li>
+          <li>Podés cambiarla en el local, o por envío. Si es por envío, <strong>el costo del envío lo paga quien compró</strong>.</li>
+          <li>Si no hay tu talle, podés cambiarla por otra prenda.</li>
+          <li><strong>Ofertas y liquidación:</strong> se cambian solo por otras prendas en oferta o liquidación. Si la nueva cuesta más, abonás la diferencia; si cuesta menos, la diferencia no se devuelve.</li>
+        </ul>
+      </div>
+      <div class="politica" id="arrepentimiento">
+        <h3>Botón de arrepentimiento</h3>
+        <ul>
+          <li>Si te arrepentiste de tu compra, tenés <strong>10 días corridos</strong> desde que la recibís para cancelarla.</li>
+          <li>La prenda tiene que volver en las mismas condiciones en que la recibiste.</li>
+          <li>Te devolvemos el dinero por transferencia.</li>
+        </ul>
+        <button class="btn btn-negro" data-arrepentimiento>Quiero cancelar mi compra</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="preguntas" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div class="lista-preguntas">
+      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Elegís tus prendas, transferís el total y nos mandás el comprobante por WhatsApp. Nada más.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Por transferencia bancaria. Al tocar “Ir a pagar” en la bolsa te mostramos el alias y el CBU con botones para copiarlos.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a todo el país. Escribinos por WhatsApp y te pasamos el costo para tu zona.</p></details>
+      <details><summary>¿Puedo retirar en el local?</summary><p>Sí. Al armar el pedido elegí “Retiro en el local” y lo pasás a buscar por <span data-dato="direccion"></span>, <span data-dato="horarios"></span>.</p></details>
+      <details><summary>¿Qué talle me queda?</summary><p>Mirá la <a href="#talles">guía de talles</a> y compará con una prenda tuya. Si tenés dudas, escribinos y te ayudamos.</p></details>
+      <details><summary>¿Puedo cambiar una prenda?</summary><p>Sí, dentro de los 15 días de recibirla, sin uso y con la etiqueta. Mirá todas las condiciones en <a href="#cambios">Cambios y devoluciones</a>.</p></details>
+      <details><summary>No encuentro mi talle, ¿va a volver?</summary><p>Muchas prendas se hacen en tandas chicas. Escribinos y te avisamos cuando vuelva.</p></details>
+    </div>
+  </section>
+
   <section class="local" id="local">
     <div>
       <h2>Nuestro local</h2>
@@ -385,8 +507,13 @@
 <footer>
   <span class="marca"><img src="logo/logo-completo.png" alt="RNG Girls and Boys" width="1080" height="736"></span>
   <span>Diseños exclusivos confeccionados con mucho amor</span>
+  <button class="arrepentimiento" data-arrepentimiento>Botón de arrepentimiento</button>
   <span>© <span id="anio"></span> RNG Indumentaria</span>
 </footer>
+
+<a class="wsp-flotante" id="wspFlotante" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
 
 <div class="velo" id="velo"></div>
 <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
@@ -470,6 +597,15 @@ const PRODUCTOS = [
   { id: "jean-estrellas-gris", nombre: "Jean wide leg gris con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#5E6472", foto: "" },
   { id: "camisa-rayada", nombre: "Camisa rayada celeste",        tipo: "Camisas", precio: 26000, talles: ["S","M","L"],           color: "#8FA6CC", foto: "" },
 ];
+
+// GUÍA DE TALLES — medidas en centímetros, en el mismo orden que "columnas".
+// OJO: por ahora son medidas DE MUESTRA. Reemplazar por las reales.
+const GUIA_TALLES = {
+  Buzos:   { columnas: ["Ancho de pecho", "Largo"], talles: { S: [56, 66], M: [59, 68], L: [62, 70], XL: [65, 72] } },
+  Remeras: { columnas: ["Ancho de pecho", "Largo"], talles: { S: [50, 68], M: [53, 70], L: [56, 72], XL: [59, 74] } },
+  Camisas: { columnas: ["Ancho de pecho", "Largo"], talles: { S: [52, 72], M: [55, 74], L: [58, 76], XL: [61, 78] } },
+  Jeans:   { columnas: ["Cintura", "Cadera", "Largo"], talles: { 36: [72, 96, 104], 38: [76, 100, 105], 40: [80, 104, 106], 42: [84, 108, 107] } },
+};
 /* ========================================================= */
 
 const $ = s => document.querySelector(s);
@@ -550,12 +686,15 @@ function pintarGrilla() {
           <legend>Talle de ${p.nombre}</legend>
           ${p.talles.map(t => `<label class="talle"><input type="radio" name="t-${p.id}" value="${t}"><span>${t}</span></label>`).join("")}
         </fieldset>
+        ${GUIA_TALLES[p.tipo] ? `<a class="ver-guia" href="#talles" data-guia="${p.tipo}">Ver guía de talles</a>` : ""}
         <div class="aviso-talle" aria-live="polite"></div>
         <button class="agregar">Agregar a la bolsa</button>
       </div>
     </article>`).join("");
 }
 $("#grilla").addEventListener("click", e => {
+  const g = e.target.closest("[data-guia]");
+  if (g) { tipoGuia = g.dataset.guia; pintarGuia(); return; }
   const b = e.target.closest(".agregar"); if (!b) return;
   const card = b.closest(".producto");
   const talle = card.querySelector("input:checked")?.value;
@@ -568,6 +707,22 @@ $("#grilla").addEventListener("click", e => {
 });
 $("#grilla").addEventListener("change", e => {
   if (e.target.matches(".talle input")) e.target.closest(".producto").querySelector(".aviso-talle").textContent = "";
+});
+
+/* Guía de talles */
+let tipoGuia = Object.keys(GUIA_TALLES)[0];
+function pintarGuia() {
+  const g = GUIA_TALLES[tipoGuia];
+  $("#filtrosTalles").innerHTML = Object.keys(GUIA_TALLES).map(t =>
+    `<button class="filtro" aria-pressed="${t === tipoGuia}" data-tipo="${t}">${t}</button>`).join("");
+  $("#tablaTalles").innerHTML = `
+    <thead><tr><th scope="col">Talle</th>${g.columnas.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+    <tbody>${Object.entries(g.talles).map(([t, m]) =>
+      `<tr><th scope="row">${t}</th>${m.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+$("#filtrosTalles").addEventListener("click", e => {
+  const b = e.target.closest(".filtro"); if (!b) return;
+  tipoGuia = b.dataset.tipo; pintarGuia();
 });
 
 /* Bolsa */
@@ -720,9 +875,17 @@ $("#direccion").textContent = TIENDA.direccion;
 $("#horarios").textContent = TIENDA.horarios;
 $("#wspLink").href = `https://wa.me/${TIENDA.whatsapp}`;
 $("#wspLink").textContent = "Escribinos";
+$("#wspFlotante").href = `https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent("¡Hola RNG! Tengo una consulta:")}`;
+document.querySelectorAll("[data-dato]").forEach(el => { el.textContent = TIENDA[el.dataset.dato]; });
+
+/* Botón de arrepentimiento: abre WhatsApp con el pedido de cancelación */
+document.querySelectorAll("[data-arrepentimiento]").forEach(b => b.onclick = () => {
+  const msg = "¡Hola RNG! Quiero usar el botón de arrepentimiento para cancelar mi compra.\n\nMi nombre:\nFecha en que recibí la compra:\nPrendas que compré:";
+  window.open(`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+});
 $("#anio").textContent = new Date().getFullYear();
 
-pintarFiltros(); pintarGrilla(); pintarCarrito();
+pintarFiltros(); pintarGrilla(); pintarCarrito(); pintarGuia();
 // Cuando llega el stock de la planilla, se esconden los talles y prendas agotados
 cargarStock().then(() => { if (STOCK) { pintarFiltros(); pintarGrilla(); pintarCarrito(); } });
 </script>
