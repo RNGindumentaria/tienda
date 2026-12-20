@@ -248,6 +248,56 @@
   .wsp-flotante:hover { transform: scale(1.07); }
   .wsp-flotante svg { width: 30px; height: 30px; }
 
+  /* ---------- RNG Club ---------- */
+  [hidden] { display: none !important; }
+  .club { background: var(--negro); color: var(--blanco); padding: 5rem clamp(1rem, 3vw, 2.5rem); }
+  .club .bajada { color: #CFC8BD; }
+  .niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2.5rem; }
+  .nivel { border: 1px solid #4A4741; padding: 1.5rem; }
+  .nivel small { font-size: .78rem; color: #CFC8BD; letter-spacing: .04em; }
+  .nivel strong { display: block; font-weight: 800; font-stretch: 125%; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; margin: .4rem 0 .2rem; }
+  .club-detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+  .club-detalle h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
+  .club-detalle ul { padding-left: 1.1rem; display: grid; gap: .45rem; color: #DDD7CD; }
+  .club .btn { margin-top: 2.5rem; background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+  .club .btn:hover { background: transparent; color: var(--blanco); }
+
+  .btn-cuenta { background: none; border: 0; display: flex; align-items: center; gap: .45rem; padding: .3rem; font-size: .92rem; }
+  .btn-cuenta svg { width: 22px; height: 22px; }
+  .acciones { justify-self: end; display: flex; align-items: center; gap: 1.1rem; }
+
+  .panel-cuerpo { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .panel-cuerpo h3 { font-size: 1.15rem; font-weight: 700; }
+  .panel-cuerpo label { font-size: .85rem; display: grid; gap: .3rem; }
+  .panel-cuerpo input:not([type=checkbox]), .carrito-pie select#cupon {
+    font: inherit; font-size: 1rem; padding: .75rem .85rem; border: 1px solid var(--arena); border-radius: 0; background: var(--blanco); color: var(--negro); width: 100%;
+  }
+  .panel-cuerpo input:focus { border-color: var(--negro); outline: none; }
+  .panel-cuerpo .chico { font-size: .85rem; color: var(--piedra); }
+  .tilde { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: .6rem !important; }
+  .tilde input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--negro); }
+  .enlace { background: none; border: 0; padding: 0; text-decoration: underline; font-size: .9rem; color: var(--negro); align-self: flex-start; }
+  .error { color: #A33A2A; font-size: .85rem; min-height: 1.2em; }
+  .codigo-input { letter-spacing: .5em; font-size: 1.4rem !important; text-align: center; }
+
+  .puntos-caja { background: var(--hueso); padding: 1.5rem; display: grid; gap: .3rem; }
+  .puntos-caja small { font-size: .8rem; color: var(--piedra); }
+  .puntos-caja strong { font-weight: 800; font-stretch: 125%; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .barra-progreso { height: 8px; background: var(--blanco); margin-top: .7rem; overflow: hidden; }
+  .barra-progreso span { display: block; height: 100%; background: var(--negro); transition: width .4s; }
+  .lista-niveles { list-style: none; padding: 0; display: grid; gap: .4rem; font-size: .92rem; }
+  .lista-niveles li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+  .lista-niveles li.logrado { font-weight: 700; }
+  .cupon { border: 1px dashed var(--negro); padding: .9rem 1rem; display: grid; gap: .15rem; }
+  .cupon b { font-size: 1.05rem; letter-spacing: .04em; }
+  .cupon span { font-size: .82rem; color: var(--piedra); }
+  .movs { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .movs td { padding: .5rem 0; border-bottom: 1px solid var(--linea); }
+  .movs td:last-child { text-align: right; font-weight: 600; }
+  .caja-historia { border: 1px solid var(--linea); padding: 1rem; display: grid; gap: .6rem; font-size: .9rem; }
+  .linea-total { display: flex; justify-content: space-between; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .club-bolsa { font-size: .85rem; color: var(--piedra); }
+
   /* ---------- Bolsa (carrito) ---------- */
   .velo { position: fixed; inset: 0; background: rgba(28,27,25,.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
   .velo.abierto { opacity: 1; pointer-events: auto; }
@@ -331,6 +381,10 @@
     .guia, .cambios, .preguntas { padding-top: 3.5rem; padding-bottom: 3.5rem; }
     .tabla-talles th, .tabla-talles td { padding: .75rem .5rem; font-size: .9rem; }
     .wsp-flotante { right: 1rem; bottom: 1rem; }
+    .niveles, .club-detalle { grid-template-columns: 1fr; }
+    .club { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .btn-cuenta .cuenta-texto { display: none; }
+    .acciones { gap: .6rem; }
     .menu-btn { display: grid; place-items: center; }
     .menu-movil { border-top: 1px solid var(--linea); }
     .menu-movil.abierto { display: grid; }
@@ -379,22 +433,30 @@
         <a href="#tienda">Tienda</a>
         <a href="#talles">Talles</a>
         <a href="#cambios">Cambios</a>
+        <a href="#club" data-club hidden>Club</a>
         <a href="#preguntas">Preguntas</a>
         <a href="#local">Local</a>
       </nav>
     </div>
     <a class="marca" href="#"><img src="logo/logo-rng.png" alt="RNG Girls and Boys, inicio" width="1080" height="660"></a>
+    <div class="acciones">
+    <button class="btn-cuenta" id="abrirCuenta" aria-controls="cuenta" data-club hidden>
+      <span class="cuenta-texto">Mi cuenta</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    </button>
     <button class="btn-bolsa" id="abrirCarrito" aria-controls="carrito">
       <span class="bolsa-texto">Bolsa</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
       <span class="contador" id="contador">0</span>
     </button>
+    </div>
   </div>
   <div class="menu-movil" id="menuMovil">
     <a href="#tienda">Tienda</a>
     <a href="#como-comprar">Cómo comprar</a>
     <a href="#talles">Guía de talles</a>
     <a href="#cambios">Cambios</a>
+    <a href="#club" data-club hidden>RNG Club</a>
     <a href="#preguntas">Preguntas</a>
     <a href="#local">Local</a>
   </div>
@@ -475,6 +537,34 @@
     </div>
   </section>
 
+  <section class="club" id="club" data-club hidden>
+    <h2>RNG Club</h2>
+    <p class="bajada">Sumá puntos con cada compra y desbloqueá premios en cada temporada. Registrarte es gratis y ya arrancás con <span data-club-valor="bienvenida">10</span> puntos.</p>
+    <div class="niveles" id="clubNiveles"></div>
+    <div class="club-detalle">
+      <div>
+        <h3>Cómo sumar puntos</h3>
+        <ul>
+          <li><strong>1 punto</strong> cada <span data-club-valor="pesos">$1.000</span> de ropa que comprás (sin contar el envío).</li>
+          <li><strong><span data-club-valor="cumple">40</span> puntos</strong> en el mes de tu cumpleaños.</li>
+          <li><strong><span data-club-valor="historia">40</span> puntos</strong> si subís una historia etiquetando a @rng_girlsandboys (una vez por temporada).</li>
+          <li><strong><span data-club-valor="bienvenida">10</span> puntos</strong> de bienvenida al crear tu cuenta.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Temporadas</h3>
+        <ul>
+          <li id="clubTemporada">Los puntos se suman por temporada: invierno (de marzo a agosto) y verano (de septiembre a febrero).</li>
+          <li>Al terminar la temporada, los puntos vuelven a cero.</li>
+          <li>Los cupones valen hasta 30 días después del cierre, en prendas de esa temporada.</li>
+          <li>Un cupón por compra, de un solo uso. No se combina con otras promociones.</li>
+          <li>Los puntos de una compra se suman cuando recibís el pedido.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn" data-abrir-cuenta>Sumarme al club</button>
+  </section>
+
   <section class="preguntas" id="preguntas">
     <h2>Preguntas frecuentes</h2>
     <div class="lista-preguntas">
@@ -484,6 +574,7 @@
       <details><summary>¿Puedo retirar en el local?</summary><p>Sí. Al armar el pedido elegí “Retiro en el local” y lo pasás a buscar por <span data-dato="direccion"></span>, <span data-dato="horarios"></span>.</p></details>
       <details><summary>¿Qué talle me queda?</summary><p>Mirá la <a href="#talles">guía de talles</a> y compará con una prenda tuya. Si tenés dudas, escribinos y te ayudamos.</p></details>
       <details><summary>¿Puedo cambiar una prenda?</summary><p>Sí, dentro de los 15 días de recibirla, sin uso y con la etiqueta. Mirá todas las condiciones en <a href="#cambios">Cambios y devoluciones</a>.</p></details>
+      <details data-club hidden><summary>¿Qué es RNG Club?</summary><p>Es nuestro club de puntos: sumás con cada compra, en tu cumple y por subir una historia, y ganás envío gratis y descuentos. Mirá cómo funciona en <a href="#club">RNG Club</a>.</p></details>
       <details><summary>No encuentro mi talle, ¿va a volver?</summary><p>Muchas prendas se hacen en tandas chicas. Escribinos y te avisamos cuando vuelva.</p></details>
     </div>
   </section>
@@ -516,6 +607,47 @@
 </a>
 
 <div class="velo" id="velo"></div>
+<aside class="carrito" id="cuenta" role="dialog" aria-modal="true" aria-labelledby="tituloCuenta">
+  <div class="carrito-cabeza">
+    <h2 id="tituloCuenta">RNG Club</h2>
+    <button class="cerrar" data-cerrar-panel aria-label="Cerrar">×</button>
+  </div>
+
+  <form class="panel-cuerpo" id="vIngresar" data-vista>
+    <h3>Entrá a tu cuenta</h3>
+    <p class="chico">Sin contraseñas: te mandamos un código a tu email.</p>
+    <label>Email <input type="email" id="ingEmail" autocomplete="email" required></label>
+    <p class="error" aria-live="polite"></p>
+    <button class="btn btn-negro">Recibir código</button>
+    <button type="button" class="enlace" data-ir="vRegistro">¿Todavía no sos del club? Creá tu cuenta</button>
+  </form>
+
+  <form class="panel-cuerpo" id="vRegistro" data-vista hidden>
+    <h3>Sumate a RNG Club</h3>
+    <p class="chico">Arrancás con <span data-club-valor="bienvenida">10</span> puntos de regalo.</p>
+    <label>Nombre y apellido <input id="regNombre" autocomplete="name" required></label>
+    <label>Email <input type="email" id="regEmail" autocomplete="email" required></label>
+    <label>Teléfono (WhatsApp) <input type="tel" id="regTel" autocomplete="tel" placeholder="Ej: 11 3654 1798" required></label>
+    <label>Instagram (opcional) <input id="regIg" placeholder="@tuusuario" autocapitalize="off"></label>
+    <label>Fecha de cumpleaños <input type="date" id="regCumple" required></label>
+    <label class="tilde"><input type="checkbox" id="regAcepto" required> <span>Acepto que RNG guarde estos datos para el club. No los compartimos con nadie y podés pedir que los borremos cuando quieras por WhatsApp.</span></label>
+    <p class="error" aria-live="polite"></p>
+    <button class="btn btn-negro">Crear mi cuenta</button>
+    <button type="button" class="enlace" data-ir="vIngresar">Ya tengo cuenta</button>
+  </form>
+
+  <form class="panel-cuerpo" id="vCodigo" data-vista hidden>
+    <h3>Revisá tu email</h3>
+    <p class="chico">Te mandamos un código de 6 números a <strong id="codEmail"></strong>. Si no lo ves, buscalo en Spam o Promociones.</p>
+    <label>Código <input id="codigo" class="codigo-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+    <p class="error" aria-live="polite"></p>
+    <button class="btn btn-negro">Entrar</button>
+    <button type="button" class="enlace" id="reenviar">Mandame otro código</button>
+    <button type="button" class="enlace" data-ir="vIngresar">Usar otro email</button>
+  </form>
+
+  <div class="panel-cuerpo" id="vCuenta" data-vista hidden></div>
+</aside>
 <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
   <div class="carrito-cabeza">
     <h2 id="tituloCarrito">Tu bolsa</h2>
@@ -523,6 +655,7 @@
   </div>
   <div class="items" id="items"></div>
   <div class="carrito-pie" id="pie">
+    <div id="clubBolsa" hidden></div>
     <div class="total"><span>Total</span><span id="total">$0</span></div>
     <label>Tu nombre <input id="nombre" autocomplete="name" placeholder="Ej: Martina"></label>
     <div class="aviso-talle" id="avisoNombre" aria-live="polite"></div>
@@ -588,14 +721,15 @@ const TIENDA = {
 
 // foto: ruta a la imagen (ej. "fotos/jean-estrellas.jpg"). Si queda vacía, se muestra "Foto pendiente".
 // color: color de la prenda (se muestra como un puntito debajo del precio).
+// temporada: "invierno" o "verano". Los cupones del club valen solo en prendas de su temporada.
 // Las cantidades de stock NO van acá: se cargan en la planilla de Google.
 const PRODUCTOS = [
-  { id: "polo-morley",   nombre: "Buzo polo de morley",          tipo: "Buzos",   precio: 28000, talles: ["S","M","L"],           color: "#C9CDD6", foto: "", sello: "Nuevo" },
-  { id: "jean-estrellas-claro", nombre: "Jean wide leg con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#7E9CC4", foto: "" },
-  { id: "remera-estrella", nombre: "Remera manga larga estrella lila", tipo: "Remeras", precio: 19000, talles: ["S","M","L"],     color: "#9C88CC", foto: "" },
-  { id: "canguro-lila",  nombre: "Buzo canguro lila estampado",  tipo: "Buzos",   precio: 36000, talles: ["S","M","L","XL"],      color: "#B8A4E3", foto: "", sello: "Nuevo" },
-  { id: "jean-estrellas-gris", nombre: "Jean wide leg gris con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#5E6472", foto: "" },
-  { id: "camisa-rayada", nombre: "Camisa rayada celeste",        tipo: "Camisas", precio: 26000, talles: ["S","M","L"],           color: "#8FA6CC", foto: "" },
+  { id: "polo-morley",   nombre: "Buzo polo de morley",          tipo: "Buzos",   precio: 28000, talles: ["S","M","L"],           color: "#C9CDD6", foto: "", sello: "Nuevo", temporada: "invierno" },
+  { id: "jean-estrellas-claro", nombre: "Jean wide leg con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#7E9CC4", foto: "", temporada: "invierno" },
+  { id: "remera-estrella", nombre: "Remera manga larga estrella lila", tipo: "Remeras", precio: 19000, talles: ["S","M","L"],     color: "#9C88CC", foto: "", temporada: "verano" },
+  { id: "canguro-lila",  nombre: "Buzo canguro lila estampado",  tipo: "Buzos",   precio: 36000, talles: ["S","M","L","XL"],      color: "#B8A4E3", foto: "", sello: "Nuevo", temporada: "invierno" },
+  { id: "jean-estrellas-gris", nombre: "Jean wide leg gris con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#5E6472", foto: "", temporada: "invierno" },
+  { id: "camisa-rayada", nombre: "Camisa rayada celeste",        tipo: "Camisas", precio: 26000, talles: ["S","M","L"],           color: "#8FA6CC", foto: "", temporada: "verano" },
 ];
 
 // GUÍA DE TALLES — medidas en centímetros, en el mismo orden que "columnas".
@@ -752,7 +886,8 @@ function pintarCarrito() {
   if (nuevos.length) { ajustes = nuevos; guardar(); }
   const cant = carrito.reduce((a, i) => a + i.cant, 0);
   $("#contador").textContent = cant;
-  $("#total").textContent = pesos(totalCarrito());
+  pintarClubBolsa();
+  $("#total").textContent = pesos(totalAPagar());
   const avisoStock = ajustes.length
     ? `<p class="aviso-stock">Se agotó o quedan menos de: ${ajustes.join(", ")}. Ya acomodamos tu bolsa.</p>` : "";
   $("#items").innerHTML = avisoStock + (cant === 0
@@ -785,14 +920,23 @@ $("#items").addEventListener("click", e => {
 });
 
 let foco;
-function abrir() { foco = document.activeElement; if (paso === "listo") mostrarPaso("carrito"); $("#carrito").classList.add("abierto"); $("#velo").classList.add("abierto"); $("#cerrarCarrito").focus(); }
-function cerrar() { $("#carrito").classList.remove("abierto"); $("#velo").classList.remove("abierto"); foco?.focus(); }
+function abrirPanel(id) {
+  foco = document.activeElement;
+  document.querySelectorAll(".carrito.abierto").forEach(x => x.classList.remove("abierto"));
+  $(id).classList.add("abierto"); $("#velo").classList.add("abierto");
+  $(id).querySelector(".cerrar").focus();
+}
+function abrir() { if (paso === "listo") mostrarPaso("carrito"); pintarCarrito(); abrirPanel("#carrito"); }
+function cerrar() { document.querySelectorAll(".carrito.abierto").forEach(x => x.classList.remove("abierto")); $("#velo").classList.remove("abierto"); foco?.focus(); }
 $("#abrirCarrito").onclick = abrir;
 $("#cerrarCarrito").onclick = cerrar;
+document.querySelectorAll("[data-cerrar-panel]").forEach(b => b.onclick = cerrar);
 $("#velo").onclick = cerrar;
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 
 function totalCarrito() { return carrito.reduce((a, i) => a + i.cant * buscar(i.id).precio, 0); }
+// Total a transferir, con el descuento del cupón si hay uno elegido
+function totalAPagar() { return totalCarrito() - descuentoCupon(cuponElegido()); }
 
 /* Pasos: bolsa → pago → listo */
 function mostrarPaso(nuevo) {
@@ -802,7 +946,7 @@ function mostrarPaso(nuevo) {
   $("#pago").hidden = paso !== "pago";
   $("#listo").hidden = paso !== "listo";
   $("#tituloCarrito").textContent = { carrito: "Tu bolsa", pago: "Pagar", listo: "¡Gracias!" }[paso];
-  if (paso === "pago") $("#pagoTotal").textContent = pesos(totalCarrito());
+  if (paso === "pago") $("#pagoTotal").textContent = pesos(totalAPagar());
 }
 $("#irAPagar").onclick = async () => {
   if (!$("#nombre").value.trim()) {
@@ -844,21 +988,30 @@ $("#enviar").onclick = () => {
     const p = buscar(i.id);
     return `• ${i.cant} x ${p.nombre} (talle ${i.talle}) — ${pesos(p.precio * i.cant)}`;
   });
-  const total = pesos(totalCarrito());
+  const cupon = cuponElegido();
+  const descuento = descuentoCupon(cupon);
+  const total = pesos(totalAPagar());
   const entrega = $("#entrega").value;
-  const msg = `¡Hola RNG! Soy ${nombre}. Ya hice la transferencia de este pedido:\n\n${lineas.join("\n")}\n\nTotal transferido: ${total}\nEntrega: ${entrega}\n\nTe adjunto el comprobante 👇`;
+  const lineaCupon = !cupon ? "" : descuento
+    ? `\nCupón ${cupon.codigo} (${cupon.premio}): −${pesos(descuento)}`
+    : `\nCupón ${cupon.codigo}: ${cupon.premio}`;
+  const lineaClub = club.cuenta ? `\nSoy del RNG Club: ${club.cuenta.email}` : "";
+  const msg = `¡Hola RNG! Soy ${nombre}. Ya hice la transferencia de este pedido:\n\n${lineas.join("\n")}\n${lineaCupon}\nTotal transferido: ${total}\nEntrega: ${entrega}${lineaClub}\n\nTe adjunto el comprobante 👇`;
   linkWsp = `https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(msg)}`;
 
   // Avisamos a la planilla para que descuente el stock y anote el pedido
   if (TIENDA.planilla) {
-    const pedido = { nombre, entrega, total, detalle: lineas.join("\n"), items: carrito.map(i => ({ id: i.id, talle: i.talle, cant: i.cant })) };
+    const pedido = { nombre, entrega, total, detalle: lineas.join("\n") + lineaCupon, items: carrito.map(i => ({ id: i.id, talle: i.talle, cant: i.cant })),
+      token: club.token || "", cupon: cupon ? cupon.codigo : "", totalRopa: totalAPagar() };
     fetch(TIENDA.planilla, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(pedido) }).catch(() => {});
     // Lo vendido se descuenta también acá, para que se vea al instante
     if (STOCK) carrito.forEach(i => { const k = i.id + "|" + i.talle; if (typeof STOCK[k] === "number") STOCK[k] = Math.max(0, STOCK[k] - i.cant); });
   }
   window.open(linkWsp, "_blank");
 
-  // El pedido ya salió: vaciamos la bolsa
+  // El pedido ya salió: vaciamos la bolsa (y el cupón usado deja de estar disponible)
+  if (cupon && club.cuenta) { club.cuenta.cupones = club.cuenta.cupones.filter(c => c.codigo !== cupon.codigo); guardarClub(); }
+  club.cuponElegido = "";
   carrito = []; ajustes = []; guardar();
   $("#listoNombre").textContent = nombre;
   mostrarPaso("listo");
@@ -866,6 +1019,202 @@ $("#enviar").onclick = () => {
 };
 $("#abrirWsp").onclick = () => window.open(linkWsp, "_blank");
 $("#seguir").onclick = () => { cerrar(); mostrarPaso("carrito"); };
+
+/* =========================================================
+   RNG CLUB — los datos y las reglas están en la planilla de Google
+   ========================================================= */
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const club = { config: null, token: "", cuenta: null, cuponElegido: "" };
+try { Object.assign(club, JSON.parse(localStorage.getItem("rng-club")) || {}); } catch (e) {}
+club.config = null;
+function guardarClub() { try { localStorage.setItem("rng-club", JSON.stringify({ token: club.token, cuenta: club.cuenta })); } catch (e) {} }
+
+async function pedirClub(accion, datos = {}) {
+  try {
+    const r = await fetch(TIENDA.planilla, { method: "POST", body: JSON.stringify({ accion, token: club.token, ...datos }) });
+    const d = await r.json();
+    if (d.salir) salirClub();
+    return d;
+  } catch (e) { return { ok: false, error: "No pudimos conectarnos. Revisá tu internet y probá de nuevo." }; }
+}
+
+// La página pregunta a la planilla si el club está activo y con qué valores
+async function cargarClub() {
+  if (!TIENDA.planilla) return;
+  try {
+    const d = await (await fetch(TIENDA.planilla + "?club=1")).json();
+    if (!d.ok || !d.niveles) return;            // la planilla todavía no tiene el código del club
+    club.config = d;
+  } catch (e) { return; }
+  document.querySelectorAll("[data-club]").forEach(el => { el.hidden = false; });
+  if (club.cuenta && !$("#nombre").value) $("#nombre").value = club.cuenta.nombre;
+  pintarSeccionClub();
+  pintarCarrito();
+  if (club.token) pedirClub("cuenta").then(d => { if (d.ok) { club.cuenta = d.cuenta; guardarClub(); pintarCuenta(); pintarCarrito(); } });
+}
+
+const tipoTexto = t => t === "verano" ? "verano" : "invierno";
+function pintarSeccionClub() {
+  const c = club.config;
+  const valores = { bienvenida: c.bienvenida, cumple: c.cumple, historia: c.historia, pesos: pesos(c.pesosPorPunto) };
+  document.querySelectorAll("[data-club-valor]").forEach(el => { el.textContent = valores[el.dataset.clubValor]; });
+  $("#clubNiveles").innerHTML = c.niveles.map((n, i) =>
+    `<div class="nivel"><small>NIVEL ${i + 1} · ${n.puntos} PUNTOS</small><strong>${esc(n.premio)}</strong><span class="bajada">Equivale a ${pesos(n.puntos * c.pesosPorPunto)} en compras</span></div>`).join("");
+  const t = c.temporada;
+  if (t) $("#clubTemporada").textContent = t.activa
+    ? `Temporada actual: ${t.nombre}, del ${t.desde} al ${t.hasta}.`
+    : `La primera temporada, ${t.nombre}, arranca el ${t.desde}. Desde ese día tus compras suman puntos; si te registrás antes, ya tenés los puntos de bienvenida.`;
+}
+
+/* Panel Mi cuenta */
+function verVista(id) {
+  document.querySelectorAll("#cuenta [data-vista]").forEach(v => { v.hidden = v.id !== id; });
+  document.querySelectorAll("#cuenta .error").forEach(e => { e.textContent = ""; });
+  $("#tituloCuenta").textContent = id === "vCuenta" ? "Mi cuenta" : "RNG Club";
+  $("#" + id).scrollTop = 0;
+}
+function abrirCuenta(vista) {
+  verVista(club.cuenta ? "vCuenta" : vista || "vIngresar");
+  if (club.cuenta) pintarCuenta();
+  abrirPanel("#cuenta");
+}
+$("#abrirCuenta").onclick = () => abrirCuenta();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-abrir-cuenta]");
+  if (b) { e.preventDefault(); abrirCuenta(b.dataset.abrirCuenta || "vRegistro"); }
+  const ir = e.target.closest("[data-ir]");
+  if (ir) verVista(ir.dataset.ir);
+});
+
+let emailPendiente = "";
+async function enviarFormulario(form, accion, datos, siOk) {
+  const boton = form.querySelector(".btn"), error = form.querySelector(".error"), texto = boton.textContent;
+  boton.disabled = true; boton.textContent = "Un momento…"; error.textContent = "";
+  const d = await pedirClub(accion, datos);
+  boton.disabled = false; boton.textContent = texto;
+  if (d.ok) siOk(d); else error.textContent = d.error || "Algo salió mal. Probá de nuevo.";
+  return d;
+}
+function irACodigo(email) {
+  emailPendiente = email;
+  $("#codEmail").textContent = email;
+  $("#codigo").value = "";
+  verVista("vCodigo");
+  $("#codigo").focus();
+}
+$("#vIngresar").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("#ingEmail").value.trim();
+  const d = await enviarFormulario(e.target, "codigo", { email }, () => irACodigo(email));
+  if (d.noExiste) { $("#regEmail").value = email; e.target.querySelector(".error").innerHTML = `No encontramos una cuenta con ese email. <button type="button" class="enlace" data-ir="vRegistro">Creala acá</button>`; }
+};
+$("#vRegistro").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("#regEmail").value.trim();
+  await enviarFormulario(e.target, "registrar", {
+    email, nombre: $("#regNombre").value.trim(), telefono: $("#regTel").value, instagram: $("#regIg").value,
+    cumple: $("#regCumple").value, acepto: $("#regAcepto").checked,
+  }, () => irACodigo(email));
+};
+$("#vCodigo").onsubmit = async e => {
+  e.preventDefault();
+  await enviarFormulario(e.target, "verificar", { email: emailPendiente, codigo: $("#codigo").value }, d => {
+    club.token = d.token; club.cuenta = d.cuenta; guardarClub();
+    if (!$("#nombre").value) $("#nombre").value = d.cuenta.nombre;
+    verVista("vCuenta"); pintarCuenta(); pintarCarrito();
+  });
+};
+$("#reenviar").onclick = async () => {
+  const d = await pedirClub("codigo", { email: emailPendiente });
+  $("#vCodigo .error").textContent = d.ok ? "Listo, te mandamos un código nuevo." : d.error;
+};
+function salirClub() {
+  club.token = ""; club.cuenta = null; club.cuponElegido = ""; guardarClub();
+  if (!$("#cuenta").hidden) verVista("vIngresar");
+  pintarCarrito();
+}
+
+const motivos = { compra: "Compra", cumple: "Cumpleaños", historia: "Historia en Instagram", bienvenida: "Bienvenida", devolucion: "Devolución", "devolución": "Devolución", ajuste: "Ajuste" };
+function pintarCuenta() {
+  const c = club.cuenta; if (!c) return;
+  const t = c.temporada;
+  const proximo = c.niveles.find(n => c.puntos < n.puntos);
+  const anterior = [...c.niveles].reverse().find(n => c.puntos >= n.puntos);
+  const base = anterior ? anterior.puntos : 0;
+  const avance = proximo ? Math.max(0, Math.min(100, (c.puntos - base) / (proximo.puntos - base) * 100)) : 100;
+  $("#vCuenta").innerHTML = `
+    <h3>¡Hola, ${esc(c.nombre.split(" ")[0])}!</h3>
+    <div class="puntos-caja">
+      <small>${t ? `Tus puntos de ${esc(t.nombre)}` : "Tus puntos"}</small>
+      <strong>${c.puntos}</strong>
+      <div class="barra-progreso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(avance)}"><span style="width:${avance}%"></span></div>
+      <small>${proximo ? `Te faltan ${proximo.puntos - c.puntos} puntos para ${esc(proximo.premio)}` : "¡Llegaste al último nivel de la temporada!"}</small>
+    </div>
+    ${t && !t.activa ? `<p class="aviso-stock">La temporada ${esc(t.nombre)} arranca el ${esc(t.desde)}. Desde ese día tus compras suman puntos.</p>` : ""}
+    <ul class="lista-niveles">${c.niveles.map(n => `<li class="${c.puntos >= n.puntos ? "logrado" : ""}"><span>${c.puntos >= n.puntos ? "✓ " : ""}${esc(n.premio)}</span><span>${n.puntos} pts</span></li>`).join("")}</ul>
+    ${c.cupones.length ? `<h3>Tus cupones</h3>${c.cupones.map(x => `
+      <div class="cupon"><b>${esc(x.premio)} · ${esc(x.codigo)}</b><span>Para prendas de ${tipoTexto(x.tipo)}. Vence el ${esc(x.vence)}. Elegilo en tu bolsa antes de pagar.</span></div>`).join("")}` : ""}
+    ${t && t.activa ? `<div class="caja-historia">
+      <strong>Sumá ${club.config ? club.config.historia : 40} puntos con una historia</strong>
+      ${c.historia === "aprobada" ? `<span>✓ Ya sumaste los puntos de historia de esta temporada.</span>`
+        : c.historia === "pendiente" ? `<span>Lo estamos revisando. Te sumamos los puntos apenas lo veamos.</span>`
+        : `<span>Subí una historia etiquetando a @rng_girlsandboys y avisanos acá.</span>
+           <button class="btn btn-negro" id="pedirHistoria">Ya la subí, sumar mis puntos</button><p class="error" aria-live="polite"></p>`}
+    </div>` : ""}
+    ${c.movimientos.length ? `<h3>Movimientos</h3><table class="movs">${c.movimientos.map(m =>
+      `<tr><td>${esc(m.fecha)}</td><td>${esc(motivos[m.motivo] || m.motivo)}</td><td>${m.puntos > 0 ? "+" : ""}${m.puntos}</td></tr>`).join("")}</table>` : ""}
+    <p class="chico">Tu cuenta: ${esc(c.email)} · Cumpleaños: ${esc(c.cumple)}</p>
+    <button class="enlace" id="salir">Salir de mi cuenta</button>`;
+  const h = $("#pedirHistoria");
+  if (h) h.onclick = async () => {
+    h.disabled = true;
+    const d = await pedirClub("historia", {});
+    if (d.ok) { club.cuenta = d.cuenta; guardarClub(); pintarCuenta(); }
+    else { h.disabled = false; h.nextElementSibling.textContent = d.error; }
+  };
+  $("#salir").onclick = () => { pedirClub("salir"); salirClub(); verVista("vIngresar"); };
+}
+
+/* Cupones en la bolsa */
+const porcentaje = premio => Number((String(premio).match(/(\d+)\s*%/) || [])[1]) || 0;
+function cuponElegido() {
+  return club.cuenta && club.config ? club.cuenta.cupones.find(c => c.codigo === club.cuponElegido) || null : null;
+}
+function descuentoCupon(cupon) {
+  if (!cupon || !porcentaje(cupon.premio)) return 0;
+  const sobre = carrito.filter(i => buscar(i.id).temporada === cupon.tipo).reduce((a, i) => a + i.cant * buscar(i.id).precio, 0);
+  const tope = club.config && club.config.tope;
+  return Math.round(Math.min(sobre, tope || Infinity) * porcentaje(cupon.premio) / 100);
+}
+function pintarClubBolsa() {
+  const caja = $("#clubBolsa");
+  if (!club.config) { caja.hidden = true; return; }
+  $("#club .btn").textContent = club.cuenta ? "Ver mi cuenta" : "Sumarme al club";
+  caja.hidden = false;
+  if (!club.cuenta) {
+    club.cuponElegido = "";
+    caja.innerHTML = `<p class="club-bolsa">¿Sos del RNG Club? <button class="enlace" data-abrir-cuenta="vIngresar">Ingresá</button> para sumar puntos con esta compra.</p>`;
+    return;
+  }
+  if (!cuponElegido()) club.cuponElegido = "";
+  const cupones = club.cuenta.cupones;
+  const opciones = cupones.map(c => {
+    const sirve = !porcentaje(c.premio) || descuentoCupon(c) > 0;
+    return `<option value="${esc(c.codigo)}" ${c.codigo === club.cuponElegido ? "selected" : ""} ${sirve ? "" : "disabled"}>${esc(c.premio)}${sirve ? "" : ` (solo prendas de ${tipoTexto(c.tipo)})`}</option>`;
+  }).join("");
+  const cupon = cuponElegido(), desc = descuentoCupon(cupon);
+  const t = club.config.temporada;
+  const suma = t && t.activa ? Math.floor((totalCarrito() - desc) / club.config.pesosPorPunto) : 0;
+  caja.innerHTML = `
+    ${cupones.length ? `<label class="club-bolsa">Cupón del club <select id="cupon"><option value="">Sin cupón</option>${opciones}</select></label>` : ""}
+    ${desc ? `<div class="linea-total"><span>Subtotal</span><span>${pesos(totalCarrito())}</span></div>
+             <div class="linea-total"><span>Descuento ${esc(cupon.premio)}</span><span>−${pesos(desc)}</span></div>` : ""}
+    ${cupon && !porcentaje(cupon.premio) ? `<p class="club-bolsa">Cupón de envío gratis: elegí “Envío a domicilio” y no te cobramos el envío.</p>` : ""}
+    ${cupon && porcentaje(cupon.premio) ? `<p class="club-bolsa">El descuento se aplica a las prendas de ${tipoTexto(cupon.tipo)}.</p>` : ""}
+    <p class="club-bolsa">${suma > 0 ? `Con esta compra sumás <strong>${suma} puntos</strong> (se suman cuando recibís el pedido).` : `Comprás como ${esc(club.cuenta.nombre)}, del RNG Club.`}</p>`;
+  const sel = $("#cupon");
+  if (sel) sel.onchange = () => { club.cuponElegido = sel.value; pintarCarrito(); };
+}
 
 /* Datos de la cuenta */
 ["alias", "cbu", "titular", "banco"].forEach(k => { $("#" + k).textContent = TIENDA[k]; });
@@ -886,6 +1235,7 @@ document.querySelectorAll("[data-arrepentimiento]").forEach(b => b.onclick = () 
 $("#anio").textContent = new Date().getFullYear();
 
 pintarFiltros(); pintarGrilla(); pintarCarrito(); pintarGuia();
+cargarClub();
 // Cuando llega el stock de la planilla, se esconden los talles y prendas agotados
 cargarStock().then(() => { if (STOCK) { pintarFiltros(); pintarGrilla(); pintarCarrito(); } });
 </script>
