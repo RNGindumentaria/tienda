@@ -256,7 +256,7 @@
   .club-video {
     display: block; width: calc(100% + 2 * clamp(1rem, 3vw, 2.5rem)); max-width: none;
     margin: -5rem calc(-1 * clamp(1rem, 3vw, 2.5rem)) 3rem;
-    aspect-ratio: 16 / 9; max-height: calc(100vh - 88px); object-fit: cover; background: #8DB6E0;
+    aspect-ratio: 16 / 9; height: auto; object-fit: contain; background: #8DB6E0; cursor: pointer;
   }
   .niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 2.5rem; }
   .nivel { border: 1px solid #4A4741; padding: 1.5rem; }
@@ -1064,11 +1064,14 @@ async function cargarClub() {
   if (club.token) pedirClub("cuenta").then(d => { if (d.ok) { club.cuenta = d.cuenta; guardarClub(); pintarCuenta(); pintarCarrito(); } });
 }
 
+const reproducir_ = v => { v.play().catch(() => {}); };
 // Video del club: se reproduce una sola vez cuando aparece en pantalla y queda en la imagen final
 function prepararVideoClub() {
   const v = $("#clubVideo");
-  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!v) return;
   v.muted = true;
+  v.onclick = () => { v.currentTime = 0; v.play().catch(() => {}); };   // tocándolo se vuelve a ver
+  if (!("IntersectionObserver" in window)) { reproducir_(v); return; }
   let visto = false;
   const reproducir = () => {
     if (visto) return;
