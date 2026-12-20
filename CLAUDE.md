@@ -9,7 +9,7 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 - Todo está en un solo archivo: `index.html` (HTML, CSS y JavaScript juntos, sin build ni dependencias).
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
   - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `portada` (foto grande opcional) y `planilla` (dirección `/exec` de la planilla de stock).
-  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente") y `sello` opcional (ej. "Nuevo").
+  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente"), `sello` opcional (ej. "Nuevo") y `temporada` ("invierno" o "verano": los cupones del club valen solo en prendas de su temporada).
   - `GUIA_TALLES`: medidas en cm por tipo de prenda y talle, para la sección "Guía de talles". **Por ahora son de muestra**: la dueña/el dueño va a pasar las reales.
 - Textos fijos en el HTML: "Cambios y devoluciones" (cambios en 15 días, sin uso y con etiqueta; envío del cambio a cargo de quien compró; ofertas/liquidación solo por otras en oferta), "Botón de arrepentimiento" (10 días, por ley; abre WhatsApp) y "Preguntas frecuentes".
 - Por ley (Ley 24.240, art. 34), si la clienta se arrepiente, el envío de vuelta lo paga la tienda: no poner que lo paga quien compró.
@@ -22,6 +22,15 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 - Al tocar "Ya transferí" se descuenta solo y se anota en la hoja **Pedidos**. Se confía en la clienta: si no pagó, la dueña/el dueño sube la cantidad a mano.
 - **Al agregar una prenda o un talle**, después de editar `PRODUCTOS` consultá la planilla (GET a la dirección `/exec` con `?prendas=` + JSON de `[{id, nombre, talles}]`, como hace `cargarStock()`) para que las filas aparezcan enseguida, y avisale que complete la columna Cantidad.
 - Si se cambia `planilla-stock.gs`, hay que volver a implementarlo en Apps Script (Implementar > Administrar implementaciones > editar > Nueva versión) para que la dirección siga siendo la misma.
+
+## RNG Club (puntos online)
+
+- Reglas pedidas: documento "RNG Club online: sistema de puntos" (1 punto cada $1.000 de ropa sin envío; cumple 40; historia 40; bienvenida 10; niveles 80/160/240 = envío gratis / 10% / 20%; temporadas invierno 1/3–31/8 y verano 1/9–fin de febrero; puntos a cero al cerrar; cupones hasta 30 días después, solo en prendas de esa temporada). Arranca el 1/3/2027: antes se pueden registrar y suman solo la bienvenida. El tope de descuento todavía no está definido (vacío = sin tope).
+- Todo el club vive en la misma planilla y en `planilla-stock.gs`: hojas Club Clientas, Club Puntos, Club Cupones, Club Historias, Club Valores (los números, editables) y Club Temporadas (fechas). La planilla es el panel de administración: ajustes a mano = fila nueva en Club Puntos; historias = tildar "Aprobar"; puntos de compra = poner "Entregado" en la columna Estado de Pedidos.
+- Ingreso sin contraseña: código de 6 números por email (lo manda la cuenta de Google dueña de la planilla). Sesión de 180 días, se renueva al usarla.
+- Tareas automáticas (las crea `configurarClub`): `alEditar` al editar la planilla y `diario` a las 9 (cumpleaños, avisos de vencimiento 7 días antes, pendientes).
+- La página muestra el club solo si la planilla responde a `?club=1` con los niveles: hasta que se pegue el código nuevo, queda escondido.
+- El descuento se calcula en la página; los puntos se suman sobre lo pagado (columna "Total ropa pagado"). La dueña/el dueño confirma con el comprobante antes de poner "Entregado".
 
 ## Cómo se vende
 
