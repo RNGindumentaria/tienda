@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RNG Indumentaria</title>
-<meta name="description" content="RNG Girls and Boys: diseños exclusivos confeccionados con mucho amor. Envíos a todo el país.">
+<meta name="description" content="RNG Girls and Boys: ropa de diseño propio. Born to be cool ✦ Envíos a todo el país y local en Lomas de Zamora.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="logo/favicon.png">
 <link rel="apple-touch-icon" href="logo/favicon.png">
@@ -39,7 +39,7 @@
 
   /* ---------- Cinta de avisos ---------- */
   .cinta { background: var(--negro); color: var(--blanco); overflow: hidden; font-size: .78rem; letter-spacing: .04em; }
-  .cinta-pista { display: flex; width: max-content; animation: correr 38s linear infinite; }
+  .cinta-pista { display: flex; width: max-content; animation: correr 55s linear infinite; }
   .cinta-pista span { padding: .5rem 2.5rem; white-space: nowrap; }
   @keyframes correr { to { transform: translateX(-50%); } }
 
@@ -139,6 +139,12 @@
     margin: 2rem 0 1.25rem;
   }
   .filtros { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .secciones { display: flex; gap: 2rem; margin-top: 2rem; border-bottom: 1px solid var(--linea); }
+  .secciones button {
+    background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    padding: .5rem 0 .7rem; font-weight: 800; font-stretch: 125%; font-size: clamp(1.1rem, 2.4vw, 1.5rem); letter-spacing: .02em; color: var(--piedra);
+  }
+  .secciones button[aria-selected="true"] { color: var(--negro); border-bottom-color: var(--negro); }
   .filtro {
     border: 1px solid var(--negro); background: var(--blanco);
     padding: .6rem 1.4rem; font-size: .9rem;
@@ -387,7 +393,7 @@
   .nota { font-size: .78rem; color: var(--piedra); text-align: center; }
 
   /* ---------- Tablet y celular ---------- */
-  @media (max-width: 1100px) {
+  @media (max-width: 1350px) {
     nav { gap: 1.1rem; }
     nav a { font-size: .85rem; }
   }
@@ -395,7 +401,7 @@
     .grilla { grid-template-columns: repeat(3, 1fr); }
     .guia-cuerpo { grid-template-columns: 1fr; gap: 2rem; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1150px) {
     nav { display: none; }
     .menu-btn { display: grid; place-items: center; }
     .menu-movil.abierto { display: grid; }
@@ -449,8 +455,8 @@
 
 <div class="cinta" aria-label="Avisos">
   <div class="cinta-pista">
-    <span>Envíos a todo el país</span><span>Retiro en el local de Lomas de Zamora</span><span>Pagás por transferencia, sin crear cuenta</span><span>Diseños exclusivos, en tandas chicas</span>
-    <span aria-hidden="true">Envíos a todo el país</span><span aria-hidden="true">Retiro en el local de Lomas de Zamora</span><span aria-hidden="true">Pagás por transferencia, sin crear cuenta</span><span aria-hidden="true">Diseños exclusivos, en tandas chicas</span>
+    <span>ENVÍO GRATIS DESDE $120.000</span><span>ENVÍOS A TODO EL PAÍS</span><span>SUMATE AL RNG CLUB Y GANÁ PREMIOS</span><span>CAMBIOS DENTRO DE LOS 15 DÍAS</span><span>15% OFF EN EFECTIVO EN EL LOCAL</span><span>BORN TO BE COOL ✦</span>
+    <span aria-hidden="true">ENVÍO GRATIS DESDE $120.000</span><span aria-hidden="true">ENVÍOS A TODO EL PAÍS</span><span aria-hidden="true">SUMATE AL RNG CLUB Y GANÁ PREMIOS</span><span aria-hidden="true">CAMBIOS DENTRO DE LOS 15 DÍAS</span><span aria-hidden="true">15% OFF EN EFECTIVO EN EL LOCAL</span><span aria-hidden="true">BORN TO BE COOL ✦</span>
   </div>
 </div>
 
@@ -462,6 +468,7 @@
       </button>
       <nav aria-label="Principal">
         <a href="#tienda">Tienda</a>
+        <a href="#como-comprar">Cómo comprar</a>
         <a href="#talles">Talles</a>
         <a href="#cambios">Cambios</a>
         <a href="#club" data-club hidden>Club</a>
@@ -519,6 +526,9 @@
     <div class="tienda-cabeza">
       <h2>Colección</h2>
       <p class="bajada">Si un talle no aparece, escribinos y te avisamos cuándo vuelve.</p>
+      <div class="secciones" id="secciones" role="tablist" aria-label="Sección">
+        <button role="tab" data-seccion="girls">GIRLS</button><button role="tab" data-seccion="boys">BOYS</button>
+      </div>
       <div class="herramientas">
         <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de prenda"></div>
         <span class="conteo" id="conteo"></span>
@@ -529,10 +539,10 @@
 
   <section class="como" id="como-comprar">
     <h2>Cómo comprar</h2>
-    <p class="bajada">Sin registrarte ni crear cuenta. Pagás por transferencia y nos mandás el comprobante por WhatsApp.</p>
+    <p class="bajada" data-pago-texto="bajada">Sin registrarte ni crear cuenta. Pagás por transferencia y nos mandás el comprobante por WhatsApp.</p>
     <ol class="pasos">
       <li><h3>Elegí tus prendas</h3><p>Seleccioná el talle y sumá a la bolsa todo lo que quieras llevar.</p></li>
-      <li><h3>Transferí el total</h3><p>En la bolsa tocás “Ir a pagar” y te mostramos el total, el alias y el CBU para transferir.</p></li>
+      <li><h3 data-pago-texto="pasoTitulo">Transferí el total</h3><p data-pago-texto="paso">En la bolsa tocás “Ir a pagar” y te mostramos el total, el alias y el CBU para transferir.</p></li>
       <li><h3>Mandá el comprobante</h3><p>Se abre WhatsApp con tu pedido escrito. Adjuntás la captura de la transferencia y despachamos a tu ciudad.</p></li>
     </ol>
   </section>
@@ -593,7 +603,7 @@
         <ul>
           <li><strong>1 punto</strong> cada <span data-club-valor="pesos">$1.000</span> de ropa que comprás (sin contar el envío).</li>
           <li><strong><span data-club-valor="cumple">40</span> puntos</strong> en el mes de tu cumpleaños.</li>
-          <li><strong><span data-club-valor="historia">40</span> puntos</strong> si subís una historia etiquetando a @rng_girlsandboys (una vez por temporada).</li>
+          <li><strong><span data-club-valor="historia">40</span> puntos</strong> si subís una historia con tu outfit RNG etiquetando a @rng_girlsandboys (una vez por temporada).</li>
           <li><strong><span data-club-valor="bienvenida">10</span> puntos</strong> de bienvenida al crear tu cuenta.</li>
         </ul>
       </div>
@@ -614,14 +624,14 @@
   <section class="preguntas" id="preguntas">
     <h2>Preguntas frecuentes</h2>
     <div class="lista-preguntas">
-      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Elegís tus prendas, transferís el total y nos mandás el comprobante por WhatsApp. Nada más.</p></details>
-      <details><summary>¿Cómo pago?</summary><p>Por transferencia bancaria. Al tocar “Ir a pagar” en la bolsa te mostramos el alias y el CBU con botones para copiarlos.</p></details>
-      <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a todo el país. Escribinos por WhatsApp y te pasamos el costo para tu zona.</p></details>
+      <details><summary>¿Tengo que crear una cuenta para comprar?</summary><p>No. Elegís tus prendas, pagás y listo. Pero si querés sumar puntos del RNG Club, creá tu cuenta antes de comprar.</p></details>
+      <details><summary>¿Cómo pago?</summary><p data-pago-texto="faq">Con transferencia: al tocar “Ir a pagar” en la bolsa te mostramos el alias y el CBU para copiarlos. Si venís al local, también podés pagar en efectivo, con 15% OFF.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a todo el país. Si tu compra es de <span data-envio-gratis></span> o más, el envío es gratis. Si es menor, escribinos por WhatsApp y te pasamos el costo para tu zona.</p></details>
       <details><summary>¿Puedo retirar en el local?</summary><p>Sí. Al armar el pedido elegí “Retiro en el local” y lo pasás a buscar por <span data-dato="direccion"></span>, <span data-dato="horarios"></span>.</p></details>
       <details><summary>¿Qué talle me queda?</summary><p>Mirá la <a href="#talles">guía de talles</a> y compará con una prenda tuya. Si tenés dudas, escribinos y te ayudamos.</p></details>
       <details><summary>¿Puedo cambiar una prenda?</summary><p>Sí, dentro de los 15 días de recibirla, sin uso y con la etiqueta. Mirá todas las condiciones en <a href="#cambios">Cambios y devoluciones</a>.</p></details>
       <details data-club hidden><summary>¿Qué es RNG Club?</summary><p>Es nuestro club de puntos: sumás con cada compra, en tu cumple y por subir una historia, y ganás envío gratis y descuentos. Mirá cómo funciona en <a href="#club">RNG Club</a>.</p></details>
-      <details><summary>No encuentro mi talle, ¿va a volver?</summary><p>Muchas prendas se hacen en tandas chicas. Escribinos y te avisamos cuando vuelva.</p></details>
+      <details><summary>No encuentro mi talle, ¿va a volver?</summary><p>Escribinos y te avisamos cuando vuelva.</p></details>
     </div>
   </section>
 
@@ -643,7 +653,7 @@
 
 <footer>
   <span class="marca"><img src="logo/logo-completo.png" alt="RNG Girls and Boys" width="1080" height="736"></span>
-  <span>Diseños exclusivos confeccionados con mucho amor</span>
+  <span>Born to be cool ✦</span>
   <button class="arrepentimiento" data-arrepentimiento>Botón de arrepentimiento</button>
   <span>© <span id="anio"></span> RNG Indumentaria</span>
 </footer>
@@ -702,6 +712,7 @@
   <div class="items" id="items"></div>
   <div class="carrito-pie" id="pie">
     <div id="clubBolsa" hidden></div>
+    <p class="club-bolsa" id="envioBolsa"></p>
     <div class="total"><span>Total</span><span id="total">$0</span></div>
     <label>Tu nombre <input id="nombre" autocomplete="name" placeholder="Ej: Martina"></label>
     <div class="aviso-talle" id="avisoNombre" aria-live="polite"></div>
@@ -753,12 +764,16 @@
 const TIENDA = {
   whatsapp: "5491136541798",          // número con código de país, sin + ni espacios
   direccion: "Laprida 164, local 16 (Galería Oliver), Lomas de Zamora",
-  horarios: "Lunes a sábados, de 10 a 17 hs",
+  horarios: "Lunes a sábados, de 10:30 a 18:30 hs",
   // Datos para la transferencia
   alias: "rng.girlsandboys",
   cbu: "0000003100091956318057",
   titular: "Claudio Enrique Nuñez",
   banco: "Mercado Pago",
+  // Envío gratis en compras desde este monto (en pesos)
+  envioGratisDesde: 120000,
+  // Pago con tarjeta (Payway): queda en false hasta tener las claves
+  tarjeta: false,
   // Colección actual: aparece en el segundo banner de arriba ("Conocé la colección ...")
   coleccion: "Verano",
   // Foto de fondo de ese banner (ej. "fotos/portada.jpg"). Vacía = fondo beige.
@@ -769,15 +784,16 @@ const TIENDA = {
 
 // foto: ruta a la imagen (ej. "fotos/jean-estrellas.jpg"). Si queda vacía, se muestra "Foto pendiente".
 // color: color de la prenda (se muestra como un puntito debajo del precio).
+// genero: "nena" (sale en GIRLS), "varon" (sale en BOYS) o "unisex" (sale en las dos).
 // temporada: "invierno" o "verano". Los cupones del club valen solo en prendas de su temporada.
 // Las cantidades de stock NO van acá: se cargan en la planilla de Google.
 const PRODUCTOS = [
-  { id: "polo-morley",   nombre: "Buzo polo de morley",          tipo: "Buzos",   precio: 28000, talles: ["S","M","L"],           color: "#C9CDD6", foto: "", sello: "Nuevo", temporada: "invierno" },
-  { id: "jean-estrellas-claro", nombre: "Jean wide leg con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#7E9CC4", foto: "", temporada: "invierno" },
-  { id: "remera-estrella", nombre: "Remera manga larga estrella lila", tipo: "Remeras", precio: 19000, talles: ["S","M","L"],     color: "#9C88CC", foto: "", temporada: "verano" },
-  { id: "canguro-lila",  nombre: "Buzo canguro lila estampado",  tipo: "Buzos",   precio: 36000, talles: ["S","M","L","XL"],      color: "#B8A4E3", foto: "", sello: "Nuevo", temporada: "invierno" },
-  { id: "jean-estrellas-gris", nombre: "Jean wide leg gris con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#5E6472", foto: "", temporada: "invierno" },
-  { id: "camisa-rayada", nombre: "Camisa rayada celeste",        tipo: "Camisas", precio: 26000, talles: ["S","M","L"],           color: "#8FA6CC", foto: "", temporada: "verano" },
+  { id: "polo-morley",   nombre: "Buzo polo de morley",          tipo: "Buzos",   precio: 28000, talles: ["S","M","L"],           color: "#C9CDD6", foto: "", sello: "Nuevo", genero: "varon", temporada: "invierno" },
+  { id: "jean-estrellas-claro", nombre: "Jean wide leg con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#7E9CC4", foto: "", genero: "nena", temporada: "invierno" },
+  { id: "remera-estrella", nombre: "Remera manga larga estrella lila", tipo: "Remeras", precio: 19000, talles: ["S","M","L"],     color: "#9C88CC", foto: "", genero: "nena", temporada: "verano" },
+  { id: "canguro-lila",  nombre: "Buzo canguro lila estampado",  tipo: "Buzos",   precio: 36000, talles: ["S","M","L","XL"],      color: "#B8A4E3", foto: "", sello: "Nuevo", genero: "unisex", temporada: "invierno" },
+  { id: "jean-estrellas-gris", nombre: "Jean wide leg gris con estrellas", tipo: "Jeans", precio: 42000, talles: ["36","38","40","42"], color: "#5E6472", foto: "", genero: "unisex", temporada: "invierno" },
+  { id: "camisa-rayada", nombre: "Camisa rayada celeste",        tipo: "Camisas", precio: 26000, talles: ["S","M","L"],           color: "#8FA6CC", foto: "", genero: "varon", temporada: "verano" },
 ];
 
 // GUÍA DE TALLES — medidas en centímetros, en el mismo orden que "columnas".
@@ -866,10 +882,28 @@ $("#menuMovil").addEventListener("click", e => {
   if (e.target.closest("a")) { $("#menuMovil").classList.remove("abierto"); $("#menuBtn").setAttribute("aria-expanded", false); }
 });
 
-/* Filtros */
+/* Secciones GIRLS / BOYS y filtros por tipo de prenda (en este orden; los que no tienen prendas no se muestran) */
+const SECCIONES = {
+  girls: { generos: ["nena", "unisex"], tipos: ["Remeras", "Musculosas", "Buzos", "Camperas", "Jeans", "Pantalones", "Shorts", "Polleras", "Vestidos", "Calzas", "Accesorios"] },
+  boys:  { generos: ["varon", "unisex"], tipos: ["Remeras", "Musculosas", "Buzos", "Camperas", "Jeans", "Pantalones", "Joggings", "Shorts", "Accesorios"] },
+};
+let seccion = "girls";
+const deSeccion = () => visibles().filter(p => SECCIONES[seccion].generos.includes(p.genero));
+function pintarSecciones() {
+  document.querySelectorAll("#secciones button").forEach(b => b.setAttribute("aria-selected", b.dataset.seccion === seccion));
+}
+$("#secciones").addEventListener("click", e => {
+  const b = e.target.closest("[data-seccion]"); if (!b) return;
+  seccion = b.dataset.seccion; filtro = "Ver todo";
+  pintarSecciones(); pintarFiltros(); pintarGrilla();
+});
+pintarSecciones();
+
 let filtro = "Ver todo";
 function pintarFiltros() {
-  const tipos = ["Ver todo", ...new Set(visibles().map(p => p.tipo))];
+  const hay = new Set(deSeccion().map(p => p.tipo));
+  const orden = SECCIONES[seccion].tipos;
+  const tipos = ["Ver todo", ...orden.filter(t => hay.has(t)), ...[...hay].filter(t => !orden.includes(t))];
   if (!tipos.includes(filtro)) filtro = "Ver todo";
   $("#filtros").innerHTML = tipos.map(t =>
     `<button class="filtro" aria-pressed="${t === filtro}" data-tipo="${t}">${t}</button>`).join("");
@@ -881,7 +915,7 @@ $("#filtros").addEventListener("click", e => {
 
 /* Grilla */
 function pintarGrilla() {
-  const lista = visibles().filter(p => filtro === "Ver todo" || p.tipo === filtro);
+  const lista = deSeccion().filter(p => filtro === "Ver todo" || p.tipo === filtro);
   $("#conteo").textContent = lista.length === 1 ? "1 producto" : `${lista.length} productos`;
   $("#grilla").innerHTML = lista.map(p => `
     <article class="producto" data-id="${p.id}">
@@ -964,6 +998,7 @@ function pintarCarrito() {
   const cant = carrito.reduce((a, i) => a + i.cant, 0);
   $("#contador").textContent = cant;
   pintarClubBolsa();
+  pintarEnvio();
   $("#total").textContent = pesos(totalAPagar());
   const avisoStock = ajustes.length
     ? `<p class="aviso-stock">Se agotó o quedan menos de: ${ajustes.join(", ")}. Ya acomodamos tu bolsa.</p>` : "";
@@ -1010,6 +1045,16 @@ $("#cerrarCarrito").onclick = cerrar;
 document.querySelectorAll("[data-cerrar-panel]").forEach(b => b.onclick = cerrar);
 $("#velo").onclick = cerrar;
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+
+// Envío gratis desde cierto monto (sobre lo que se paga)
+const envioGratis = () => totalAPagar() >= TIENDA.envioGratisDesde;
+function pintarEnvio() {
+  const el = $("#envioBolsa");
+  if ($("#entrega").value !== "Envío a domicilio" || !carrito.length) { el.textContent = ""; return; }
+  el.innerHTML = envioGratis() ? "<strong>¡Tu envío es gratis!</strong>"
+    : `Te faltan <strong>${pesos(TIENDA.envioGratisDesde - totalAPagar())}</strong> para el envío gratis.`;
+}
+$("#entrega").addEventListener("change", () => pintarCarrito());
 
 function totalCarrito() { return carrito.reduce((a, i) => a + i.cant * buscar(i.id).precio, 0); }
 // Total a transferir, con el descuento del cupón si hay uno elegido
@@ -1072,8 +1117,9 @@ $("#enviar").onclick = () => {
   const lineaCupon = !cupon ? "" : descuento
     ? `\nCupón ${cupon.codigo} (${cupon.premio}): −${pesos(descuento)}`
     : `\nCupón ${cupon.codigo}: ${cupon.premio}`;
+  const lineaEnvio = entrega === "Envío a domicilio" && envioGratis() ? " (gratis, compra desde " + pesos(TIENDA.envioGratisDesde) + ")" : "";
   const lineaClub = club.cuenta ? `\nSoy del RNG Club: ${club.cuenta.email}` : "";
-  const msg = `¡Hola RNG! Soy ${nombre}. Ya hice la transferencia de este pedido:\n\n${lineas.join("\n")}\n${lineaCupon}\nTotal transferido: ${total}\nEntrega: ${entrega}${lineaClub}\n\nTe adjunto el comprobante 👇`;
+  const msg = `¡Hola RNG! Soy ${nombre}. Ya hice la transferencia de este pedido:\n\n${lineas.join("\n")}\n${lineaCupon}\nTotal transferido: ${total}\nEntrega: ${entrega}${lineaEnvio}${lineaClub}\n\nTe adjunto el comprobante 👇`;
   linkWsp = `https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(msg)}`;
 
   // Avisamos a la planilla para que descuente el stock y anote el pedido
@@ -1264,7 +1310,7 @@ function pintarCuenta() {
       <strong>Sumá ${club.config ? club.config.historia : 40} puntos con una historia</strong>
       ${c.historia === "aprobada" ? `<span>✓ Ya sumaste los puntos de historia de esta temporada.</span>`
         : c.historia === "pendiente" ? `<span>Lo estamos revisando. Te sumamos los puntos apenas lo veamos.</span>`
-        : `<span>Subí una historia etiquetando a @rng_girlsandboys y avisanos acá.</span>
+        : `<span>Subí una historia con tu outfit RNG etiquetando a @rng_girlsandboys y avisanos acá.</span>
            <button class="btn btn-negro" id="pedirHistoria">Ya la subí, sumar mis puntos</button><p class="error" aria-live="polite"></p>`}
     </div>` : ""}
     ${c.movimientos.length ? `<h3>Movimientos</h3><table class="movs">${c.movimientos.map(m =>
@@ -1303,10 +1349,14 @@ function pintarClubBolsa() {
     return;
   }
   if (!cuponElegido()) club.cuponElegido = "";
+  const elegido = cuponElegido();
+  if (elegido && !porcentaje(elegido.premio) && totalCarrito() >= TIENDA.envioGratisDesde) club.cuponElegido = "";
   const cupones = club.cuenta.cupones;
   const opciones = cupones.map(c => {
-    const sirve = !porcentaje(c.premio) || descuentoCupon(c) > 0;
-    return `<option value="${esc(c.codigo)}" ${c.codigo === club.cuponElegido ? "selected" : ""} ${sirve ? "" : "disabled"}>${esc(c.premio)}${sirve ? "" : ` (solo prendas de ${tipoTexto(c.tipo)})`}</option>`;
+    const yaGratis = !porcentaje(c.premio) && totalCarrito() >= TIENDA.envioGratisDesde;
+    const sirve = porcentaje(c.premio) ? descuentoCupon(c) > 0 : !yaGratis;
+    const motivo = yaGratis ? " (tu envío ya es gratis)" : ` (solo prendas de ${tipoTexto(c.tipo)})`;
+    return `<option value="${esc(c.codigo)}" ${c.codigo === club.cuponElegido ? "selected" : ""} ${sirve ? "" : "disabled"}>${esc(c.premio)}${sirve ? "" : motivo}</option>`;
   }).join("");
   const cupon = cuponElegido(), desc = descuentoCupon(cupon);
   const t = club.config.temporada;
@@ -1331,6 +1381,16 @@ $("#horarios").textContent = TIENDA.horarios;
 $("#wspLink").href = `https://wa.me/${TIENDA.whatsapp}`;
 $("#wspLink").textContent = "Escribinos";
 $("#wspFlotante").href = `https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent("¡Hola RNG! Tengo una consulta:")}`;
+document.querySelectorAll("[data-envio-gratis]").forEach(el => { el.textContent = pesos(TIENDA.envioGratisDesde); });
+if (TIENDA.tarjeta) {
+  const t = {
+    bajada: "Sin registrarte ni crear cuenta. Pagás con transferencia o con tarjeta de crédito o débito.",
+    pasoTitulo: "Pagá",
+    paso: "En la bolsa tocás “Ir a pagar” y elegís: transferencia (te mostramos el alias y el CBU) o tarjeta de crédito o débito.",
+    faq: "Con transferencia o con tarjeta de crédito o débito. Si venís al local, también podés pagar en efectivo, con 15% OFF.",
+  };
+  document.querySelectorAll("[data-pago-texto]").forEach(el => { el.textContent = t[el.dataset.pagoTexto]; });
+}
 document.querySelectorAll("[data-dato]").forEach(el => { el.textContent = TIENDA[el.dataset.dato]; });
 
 /* Botón de arrepentimiento: abre WhatsApp con el pedido de cancelación */

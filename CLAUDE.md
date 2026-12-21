@@ -8,8 +8,8 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 
 - Todo está en un solo archivo: `index.html` (HTML, CSS y JavaScript juntos, sin build ni dependencias).
 - Los datos editables están juntos al principio del `<script>`, bajo el comentario `DATOS DE LA TIENDA`:
-  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `coleccion` (nombre de la colección actual, para el banner "Conocé la colección ..."), `portada` (foto de fondo opcional de ese banner) y `planilla` (dirección `/exec` de la planilla de stock).
-  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente"), `sello` opcional (ej. "Nuevo") y `temporada` ("invierno" o "verano": los cupones del club valen solo en prendas de su temporada).
+  - `TIENDA`: WhatsApp, dirección, horarios, alias, CBU/CVU, titular, banco, `envioGratisDesde` (120000: la bolsa muestra "¡Tu envío es gratis!" o "Te faltan $X"), `tarjeta` (false hasta tener las claves de Payway; en true cambia los textos de pago), `coleccion` (nombre de la colección actual, para el banner "Conocé la colección ..."), `portada` (foto de fondo opcional de ese banner) y `planilla` (dirección `/exec` de la planilla de stock).
+  - `PRODUCTOS`: una línea por prenda con `id`, `nombre`, `tipo` (define los filtros), `precio` (número en pesos, sin puntos), `talles`, `color` (puntito con el color de la prenda; elegilo vos mirando la foto que manden, sin preguntar. Si una prenda viene en varios colores, avisan ellos), `foto` (ruta, ej. `fotos/jean.jpg`; vacío = recuadro "Foto pendiente"), `sello` opcional (ej. "Nuevo"), `genero` ("nena" = sale solo en GIRLS, "varon" = solo en BOYS, "unisex" = en las dos; se carga una sola vez) y `temporada` ("invierno" o "verano": los cupones del club valen solo en prendas de su temporada).
   - `GUIA_TALLES`: medidas en cm por tipo de prenda y talle, para la sección "Guía de talles". **Por ahora son de muestra**: la dueña/el dueño va a pasar las reales.
 - Textos fijos en el HTML: "Cambios y devoluciones" (cambios en 15 días, sin uso y con etiqueta; envío del cambio a cargo de quien compró; ofertas/liquidación solo por otras en oferta), "Botón de arrepentimiento" (10 días, por ley; abre WhatsApp) y "Preguntas frecuentes".
 - Por ley (Ley 24.240, art. 34), si la clienta se arrepiente, el envío de vuelta lo paga la tienda: no poner que lo paga quien compró.
@@ -31,6 +31,20 @@ La dueña/el dueño del negocio no es técnico: pide los cambios con sus palabra
 - Tareas automáticas (las crea `configurarClub`): `alEditar` al editar la planilla y `diario` a las 9 (cumpleaños, avisos de vencimiento 7 días antes, pendientes).
 - La página muestra el club solo si la planilla responde a `?club=1` con los niveles: hasta que se pegue el código nuevo, queda escondido.
 - El descuento se calcula en la página; los puntos se suman sobre lo pagado (columna "Total ropa pagado"). La dueña/el dueño confirma con el comprobante antes de poner "Entregado".
+
+## Tienda: GIRLS y BOYS
+
+- Solo dos secciones (pestañas GIRLS / BOYS). Adentro, filtros por tipo en este orden; los que no tienen prendas no se muestran:
+  - GIRLS: Remeras, Musculosas, Buzos, Camperas, Jeans, Pantalones, Shorts, Polleras, Vestidos, Calzas, Accesorios.
+  - BOYS: Remeras, Musculosas, Buzos, Camperas, Jeans, Pantalones, Joggings, Shorts, Accesorios.
+- Usá esos nombres exactos en `tipo`. Un tipo que no esté en la lista igual se muestra, al final.
+
+## Pagos y envíos
+
+- Hoy: transferencia en la web; efectivo solo en el local, con 15% OFF.
+- Pendiente: tarjeta de crédito/débito con Payway. Empezar con las claves de prueba (sandbox) cuando las pasen. La clave privada NO puede ir en `index.html` (es pública): el cobro tiene que pasar por la planilla (`planilla-stock.gs`).
+- Envío gratis desde $120.000 (sobre lo que se paga, con descuento incluido). El cupón de envío gratis del club es para compras menores; si la compra ya llega, no se puede elegir.
+- Falta definir con qué empresa se envía y cómo se calcula el costo (completar "¿Hacen envíos?").
 
 ## Cómo se vende
 
